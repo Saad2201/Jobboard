@@ -1,0 +1,52 @@
+{
+  "Brillio": {
+    "jobs": {},
+    "lastOK": "2026-12-02"
+  },
+  "DEPT®": {
+    "jobs": {
+      "greenhouse:5950144": {
+        "checked": "2026-12-02",
+        "company": "DEPT®",
+        "firstSeen": "2026-12-01",
+        "location": "Borivali East, Mumbai",
+        "note": "SFRA · jQuery · JavaScript",
+        "posted": "2024-05-08",
+        "rank": 2,
+        "status": "Employer listing",
+        "title": "Salesforce Commerce Cloud Developer",
+        "url": "https://job-boards.greenhouse.io/dept/jobs/5950144"
+      }
+    },
+    "lastOK": "2026-12-02"
+  },
+  "VML / WPP Enterprise Solutions": {
+    "jobs": {
+      "greenhouse:8923137002": {
+        "checked": "2026-12-02",
+        "company": "VML / WPP Enterprise Solutions",
+        "firstSeen": "2026-12-01",
+        "location": "Mumbai, India",
+        "note": "SFRA · ISML · OCAPI · SCAPI · PWA Kit · JavaScript",
+        "posted": "2026-11-04",
+        "rank": 2,
+        "status": "Employer listing",
+        "title": "SFCC Frontend Developer",
+        "url": "https://job-boards.greenhouse.io/vmlenterprisesolutions/jobs/8923137002"
+      },
+      "greenhouse:8923141002": {
+        "checked": "2026-12-02",
+        "company": "VML / WPP Enterprise Solutions",
+        "firstSeen": "2026-12-01",
+        "location": "Mumbai, India",
+        "note": "SFRA · Business Manager · OCAPI · SCAPI · JavaScript",
+        "posted": "2026-11-04",
+        "rank": 2,
+        "status": "Employer listing",
+        "title": "SFCC Backend Developer",
+        "url": "https://job-boards.greenhouse.io/vmlenterprisesolutions/jobs/8923141002"
+      }
+    },
+    "lastOK": "2026-12-02"
+  }
+}
