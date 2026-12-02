@@ -50,16 +50,20 @@ class TrackerCloud {
     $('setup-sql').onclick = () => this.setupSQL();
     $('retry').onclick = () => this.schedule();
     this.status('Saved on this device · Cloud sync is off');
-    let config;
     try {
-      const cached = localStorage.getItem(this.storageKey);
-      if (cached) config = JSON.parse(cached);
-      else {
-        const res = await fetch('./sync-config.json', {cache:'no-store'});
-        if (res.ok) config = await res.json();
+      const response = await fetch('./sync-config.json', {cache:'no-store'});
+      if (!response.ok) throw Error('Cannot load sync settings');
+      const defaults = await response.json();
+      if (defaults.url) {
+        this.configure(projectConfig(defaults.url, defaults.key));
+        $('sync-settings').hidden = true;
+        $('setup-hint').hidden = true;
+        $('sync-help').textContent = 'Your notes, saved jobs and applied marks sync automatically when you unlock this board.';
+      } else if (!this.config) {
+        const cached = JSON.parse(localStorage.getItem(this.storageKey) || 'null');
+        if (cached?.url) this.configure(projectConfig(cached.url, cached.key));
       }
-      if (config?.url && !this.config) this.configure(projectConfig(config.url, config.key));
-    } catch { if (!this.config) this.status('Device only · Check sync settings'); }
+    } catch { if (!this.config) this.status('Device only · Reload to check sync settings'); }
     window.addEventListener('online', () => this.schedule());
     window.addEventListener('focus', () => this.schedule());
     document.addEventListener('visibilitychange', () => {

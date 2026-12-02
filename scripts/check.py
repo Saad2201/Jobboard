@@ -79,6 +79,7 @@ def test_device(url):
             if (window.simulateOffline) return Promise.reject(new TypeError('Offline'));
             return nativeFetch('/test-rpc', init);
           }
+          if (String(input).startsWith("https://old-test.supabase.co/")) throw Error("Used obsolete project settings");
           return nativeFetch(input, init);
         };
     """})
@@ -170,6 +171,7 @@ with tempfile.TemporaryDirectory() as tmp, postgres_tracker(Path(tmp)) as (sql, 
         token=base64.urlsafe_b64encode(data.encode()).decode().rstrip("=")
         # Enable deployment-wide sync after local-only data already exists.
         (root/"sync-config.json").write_text(json.dumps({"url":project,"key":"sb_publishable_test"}))
+        a.execute_script("localStorage.setItem(dataKey+'/supabase', JSON.stringify({url:'https://old-test.supabase.co',key:'sb_publishable_old'}))")
         a.refresh()
         login(a,password)
         synced(a)
