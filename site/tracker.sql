@@ -14,18 +14,31 @@ revoke all on sfcc_jobboard_private.tracker from public, anon, authenticated;
 insert into sfcc_jobboard_private.tracker (verifier) values ('__SFCC_VERIFIER__')
 on conflict (singleton) do nothing;
 
+-- The Data API role can access the single row only while this request holds its proof.
+grant usage on schema sfcc_jobboard_private to anon;
+grant select on sfcc_jobboard_private.tracker to anon;
+grant update (version, box) on sfcc_jobboard_private.tracker to anon;
+drop policy if exists board_password on sfcc_jobboard_private.tracker;
+create policy board_password on sfcc_jobboard_private.tracker to anon
+using (verifier = encode(sha256(convert_to(current_setting('sfcc_jobboard.proof', true), 'UTF8')), 'hex'))
+with check (verifier = encode(sha256(convert_to(current_setting('sfcc_jobboard.proof', true), 'UTF8')), 'hex'));
+
 create or replace function public.sfcc_tracker_sync(
   proof text, expected_version bigint default null, payload jsonb default null
 ) returns jsonb
-language plpgsql security definer set search_path = ''
+language plpgsql security invoker set search_path = ''
 as $$
 declare
   state sfcc_jobboard_private.tracker%rowtype;
   accepted boolean := false;
 begin
-  select * into strict state from sfcc_jobboard_private.tracker where singleton;
-  if proof is null or length(proof) <> 43 or
-     encode(sha256(convert_to(proof, 'UTF8')), 'hex') <> state.verifier then
+  if proof is null or length(proof) <> 43 then
+    raise insufficient_privilege using message = 'Tracker access denied';
+  end if;
+  perform set_config('sfcc_jobboard.proof', proof, true);
+  select * into state from sfcc_jobboard_private.tracker
+   where singleton and verifier = encode(sha256(convert_to(proof, 'UTF8')), 'hex');
+  if not found then
     raise insufficient_privilege using message = 'Tracker access denied';
   end if;
   if payload is not null then
@@ -45,6 +58,7 @@ begin
       select * into strict state from sfcc_jobboard_private.tracker where singleton;
     end if;
   end if;
+  perform set_config('sfcc_jobboard.proof', '', true);
   return jsonb_build_object('version', state.version, 'box', state.box, 'accepted', accepted);
 end;
 $$;

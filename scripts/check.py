@@ -4,12 +4,15 @@ import hashlib
 import hmac
 import subprocess
 import json
+import os
 import secrets
 import tempfile
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
 from cryptography.hazmat.primitives.asymmetric import ec
 from selenium import webdriver
 from selenium.webdriver.common.by import By
@@ -37,6 +40,32 @@ def browser():
 
 assert all(eligible(x) for x in ("Bengaluru · Hybrid","Karnataka","Mysuru","Remote · India"))
 assert not any(eligible(x) for x in ("India","US Remote","Pune, India - hybrid","Remote, Chennai, India","Remote"))
+def check_deployed_sync_settings():
+    if os.environ.get("GITHUB_EVENT_NAME") != "push":
+        return
+    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+    changed = {p for commit in event.get("commits", [])
+               for p in commit.get("added", []) + commit.get("modified", [])}
+    if not changed.intersection({"site/sync-config.json", "site/tracker.sql"}):
+        return
+    config = json.loads(Path("site/sync-config.json").read_text())
+    if not config.get("url"):
+        return
+    # A database-level denial proves the public key reached the live tracker RPC.
+    probe = Request(config["url"] + "/rest/v1/rpc/sfcc_tracker_sync",
+                    data=json.dumps({"proof": secrets.token_urlsafe(32)}).encode(),
+                    headers={"apikey": config["key"], "Content-Type": "application/json"})
+    try:
+        with urlopen(probe, timeout=20):
+            raise AssertionError("The deployed tracker accepted an unknown credential")
+    except HTTPError as error:
+        body = json.load(error)
+        assert error.code in (401, 403) and body.get("code") == "42501" and body.get("message") == "Tracker access denied", "Check project URL, key and database setup"
+    print("Live Supabase sync endpoint reached with its publishable key; unrecognized credential denied.")
+
+
+check_deployed_sync_settings()
+
 def card(driver, index, part):
     return driver.find_elements(By.CSS_SELECTOR, "article.job-card")[index].find_element(By.CSS_SELECTOR, f'[data-part="{part}"]')
 
@@ -81,7 +110,7 @@ with tempfile.TemporaryDirectory() as tmp, postgres_tracker(Path(tmp)) as (sql, 
         except subprocess.CalledProcessError: return
         raise AssertionError("Unauthorized tracker access succeeded")
     must_deny(lambda: exchange({**read, "proof":"x"*43}))
-    must_deny(lambda: sql("set role anon; select * from sfcc_jobboard_private.tracker"))
+    assert sql("set role anon; select count(*) from sfcc_jobboard_private.tracker") == "0"
     fixture = {"format":"sfcc-private-tracker-v1","iv":"iv","data":"encrypted test"}
     write = {**read,"expected_version":0,"payload":fixture}
     assert exchange(write)["accepted"]
@@ -93,6 +122,8 @@ with tempfile.TemporaryDirectory() as tmp, postgres_tracker(Path(tmp)) as (sql, 
     jobs = [dict(url=f"https://example.org/job/{n}",company="Test employer",title=f"Test SFCC role {n}",
                  location="Bengaluru",status="Employer listing") for n in range(2)]
     publish(root,jobs,reader)
+    # The disposable browser test must never contact the deployment project.
+    (root/"sync-config.json").write_text("{}")
     assert "Test employer" not in (root/"board.json").read_text()
     class Handler(SimpleHTTPRequestHandler):
         def log_message(self,*args): pass
