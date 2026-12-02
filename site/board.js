@@ -11,7 +11,7 @@ function base64(a) {
 const dataKey='sfcc-private-tracker/v1/'+location.pathname.replace(/index\.html$/,'');
 const format='sfcc-private-tracker-v1';
 const actor=crypto.randomUUID();
-let session, busy=false, list=[], index=0, id, queue=Promise.resolve(), pendingLink=location.hash.startsWith('#tracker=')?location.hash.slice(9):'';
+let session, cloud, busy=false, queue=Promise.resolve(), pendingLink=location.hash.startsWith('#tracker=')?location.hash.slice(9):'';
 if(pendingLink) history.replaceState(null,'',location.pathname+location.search);
 async function unlock(pwd, bundle) {
   const r=bundle.reader, input=await subtle.importKey('raw',enc.encode(pwd),'PBKDF2',false,['deriveBits']);
@@ -25,7 +25,8 @@ async function unlock(pwd, bundle) {
   const key=await subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:from64(bundle.salt),info},ikm,{name:'AES-GCM',length:256},false,['decrypt']);
   const plain=await subtle.decrypt({name:'AES-GCM',iv:from64(bundle.iv),additionalData:info},key,from64(bundle.box));
   const vault=await subtle.importKey('raw',await derive(r.salt+'/tracker'),'AES-GCM',false,['encrypt','decrypt']);
-  return {...JSON.parse(dec.decode(plain)),vault,records:{},clock:0};
+  const cloudKey = await subtle.importKey('raw', await derive(r.salt+'/tracker-sync-v1'), {name:'HMAC',hash:'SHA-256'}, false, ['sign']);
+  return {...JSON.parse(dec.decode(plain)),vault,cloudKey,records:{},clock:0};
 }
 async function pack(s) {
   const iv=crypto.getRandomValues(new Uint8Array(12));
@@ -57,41 +58,77 @@ function merge(s,other){
   }
   return changed;
 }
-function persist(s){
-  queue=queue.catch(()=>{}).then(async()=>{
-    const current=localStorage.getItem(dataKey);
-    if(current)merge(s,await readBox(s, JSON.parse(current)));
-    localStorage.setItem(dataKey,JSON.stringify(await pack(s)));
-  });
+function persist(s) {
+  const save = async () => {
+    const current = localStorage.getItem(dataKey);
+    if (current) merge(s, await readBox(s, JSON.parse(current)));
+    localStorage.setItem(dataKey, JSON.stringify(await pack(s)));
+  };
+  queue = queue.catch(() => {}).then(() => navigator.locks
+    ? navigator.locks.request(dataKey, save) : save());
   return queue;
 }
-function draw(keep=true) {
-  const s=session, mode=$('view').value, q=$('search').value.trim().toLowerCase();
-  const all=new Map(s.jobs.map(j=>[j.url,j]));
-  if(['applied','notes','saved'].includes(mode)) for(const r of Object.values(s.records))if(!all.has(r.job.url))all.set(r.job.url,{...r.job,status:'Archived'});
-  list=[...all.values()].filter(j=>{
-    const r=s.records[j.url],open=['Employer listing','Portal listing'].includes(j.status);
-    return ({open,todo:open&&!r?.applied?.value,applied:!!r?.applied?.value,notes:!!r?.note?.value,saved:!!r?.saved?.value,other:!open}[mode])&&[j.title,j.company,j.location,j.note].join(' ').toLowerCase().includes(q);
-  });
-  const found=keep?list.findIndex(j=>j.url===id):-1;
-  index=found>=0?found:Math.max(0,Math.min(index,list.length-1));
-  const j=list[index],same=j&&id===j.url;id=j?.url;
-  $('position').textContent=j?'Job '+(index+1)+' of '+list.length:'0 jobs';
-  $('prev').disabled=index<=0;$('next').disabled=index+1>=list.length;
-  $('empty').hidden=!!j;$('card').hidden=!j;if(!j){$('notes').value='';return;}
-  for(const [el,k] of [['title','title'],['company','company'],['place','location'],['status','status'],['summary','note']])$(el).textContent=j[k]||'';
-  $('dates').textContent='Posted '+(j.posted||'date unavailable')+' · First seen '+(j.firstSeen||'unknown')+' · Checked '+(j.checked||'pending');
-  $('apply').href=j.url;$('apply').textContent=['Employer listing','Portal listing'].includes(j.status)?'Open application ↗':'Check source ↗';
-  const r=s.records[id];$('applied').checked=!!r?.applied?.value;$('save').textContent=r?.saved?.value?'Saved':'Save';$('save').setAttribute('aria-pressed',String(!!r?.saved?.value));
-  if(!same||document.activeElement!==$('notes'))$('notes').value=r?.note?.value||'';
+
+const openStatus = status => ['Employer listing','Portal listing'].includes(status);
+const cards = new Map();
+
+function createCard(job) {
+  const element = $('job-template').content.firstElementChild.cloneNode(true);
+  const parts = Object.fromEntries([...element.querySelectorAll('[data-part]')].map(el => [el.dataset.part, el]));
+  for (const key of ['title','company','location','status','note']) parts[key].textContent = job[key] || '';
+  parts.dates.textContent = 'Posted ' + (job.posted || 'date unavailable') +
+    ' · First seen ' + (job.firstSeen || 'unknown') + ' · Checked ' + (job.checked || 'pending');
+  if (job.url.startsWith('https://')) parts.apply.href = job.url;
+  parts.apply.textContent = openStatus(job.status) ? 'Open application ↗' : 'Check source ↗';
+  parts.applied.onchange = () => change(job, 'applied', parts.applied.checked);
+  parts.saved.onclick = () => change(job, 'saved', !session.records[job.url]?.saved?.value);
+  parts.notes.oninput = () => change(job, 'note', parts.notes.value);
+  parts.notes.onblur = () => setTimeout(() => { if (session) draw(); }, 0);
+  return {element, parts};
 }
-function change(field,value){
-  if(!session||!list[index])return;
-  const s=session,r=s.records[id]??={job:list[index]};
-  s.clock=Math.max(Date.now(),s.clock+1);r[field]={time:s.clock,actor,value};
-  $('feedback').textContent='Saving…';
-  persist(s).then(()=>{$('feedback').textContent='Saved on this device';}).catch(()=>{$('feedback').textContent='Device storage unavailable. Export your backup before closing.';});
-  if(field!=='note')draw();
+
+function draw() {
+  const s = session, mode = $('view').value, q = $('search').value.trim().toLowerCase();
+  const all = new Map(s.jobs.map(job => [job.url, job]));
+  if (['applied','notes','saved'].includes(mode)) {
+    for (const {job} of Object.values(s.records)) {
+      if (!all.has(job.url)) all.set(job.url, {...job, status:'Archived'});
+    }
+  }
+  const matches = [...all.values()].filter(job => {
+    const record = s.records[job.url], open = openStatus(job.status);
+    const visible = {open, todo:open && !record?.applied?.value, applied:!!record?.applied?.value,
+      notes:!!record?.note?.value, saved:!!record?.saved?.value, other:!open};
+    return visible[mode] && [job.title,job.company,job.location,job.note].join(' ').toLowerCase().includes(q);
+  });
+  const urls = new Set(matches.map(job => job.url));
+  for (const [url, card] of cards) {
+    if (!urls.has(url)) { card.element.remove(); cards.delete(url); }
+  }
+  const container = $('cards');
+  matches.forEach((job, index) => {
+    let card = cards.get(job.url);
+    if (!card) { card = createCard(job); cards.set(job.url, card); }
+    if (container.children[index] !== card.element) container.insertBefore(card.element, container.children[index] || null);
+    const record = s.records[job.url], parts = card.parts;
+    parts.applied.checked = !!record?.applied?.value;
+    parts.saved.textContent = record?.saved?.value ? 'Saved' : 'Save';
+    parts.saved.setAttribute('aria-pressed', String(!!record?.saved?.value));
+    if (document.activeElement !== parts.notes) parts.notes.value = record?.note?.value || '';
+  });
+  $('position').textContent = matches.length + (matches.length === 1 ? ' job' : ' jobs');
+  $('empty').hidden = matches.length > 0;
+}
+
+function change(job, field, value) {
+  const s = session, record = s.records[job.url] ??= {job};
+  s.clock = Math.max(Date.now(), s.clock + 1);
+  record[field] = {time:s.clock, actor, value};
+  $('feedback').textContent = 'Saving on this device…';
+  persist(s).then(() => { $('feedback').textContent = 'Saved on this device'; })
+    .catch(() => { $('feedback').textContent = 'Device storage unavailable. Export a backup before closing.'; });
+  cloud.edited();
+  if (field !== 'note') draw();
 }
 $('login').onsubmit=async e=>{
   e.preventDefault();if(busy)return;busy=true;$('unlock').disabled=true;$('message').textContent='Unlocking…';
@@ -104,21 +141,17 @@ $('login').onsubmit=async e=>{
     const legacy='sfcc-jobboard:saved:'+location.pathname.replace(/index\.html$/,'');
     if(localStorage.getItem(legacy)){const urls=JSON.parse(localStorage.getItem(legacy));if(Array.isArray(urls))for(const j of s.jobs)if(urls.includes(j.url)&&!s.records[j.url]?.saved){(s.records[j.url]??={job:j}).saved={value:true,time:1,actor:'migration'};}await persist(s);}
     let notice='';if(pendingLink){try{merge(s,await readBox(s,JSON.parse(dec.decode(from64(pendingLink)))));await persist(s);notice='Tracker imported on this device';}catch{notice='Could not import that transfer. Your saved tracker is preserved.';}pendingLink='';}
-    session=s;$('pass').value='';$('gate').hidden=true;$('app').hidden=false;$('lock').hidden=false;$('feedback').textContent=notice||'Listings checked '+s.checked;draw();
+    session=s;$('pass').value='';$('gate').hidden=true;$('app').hidden=false;$('lock').hidden=false;$('feedback').textContent=notice||'Listings checked '+s.checked;draw();cloud=new TrackerCloud(s);void cloud.start();
   }catch{$('message').textContent=stage==='load'?'Could not load the board. Try again.':stage==='password'?'Incorrect password. Try again.':'Could not open the saved tracker. Your local copy is preserved.';}
   finally{busy=false;$('unlock').disabled=false;}
 };
 $('lock').onclick=async()=>{try{await queue;location.reload();}catch{$('feedback').textContent='Export a backup before locking. Device storage failed.';}};
-$('prev').onclick=()=>{index--;draw(false);};$('next').onclick=()=>{index++;draw(false);};
-for(const [name,event] of [['view','change'],['search','input']])$(name).addEventListener(event,()=>{index=0;draw(false);});
-$('notes').oninput=()=>change('note',$('notes').value);
-$('applied').onchange=()=>change('applied',$('applied').checked);
-$('save').onclick=()=>change('saved',!session.records[id]?.saved?.value);
+for (const [name,event] of [['view','change'],['search','input']]) $(name).addEventListener(event, draw);
 $('export').onclick=async()=>{const box=await pack(session);const url=URL.createObjectURL(new Blob([JSON.stringify(box)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='sfcc-jobs-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};
 $('import').onclick=()=>$('file').click();
-$('file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>8000000)throw Error();merge(session,await readBox(session,JSON.parse(await file.text())));await persist(session);draw();$('transfer').textContent='Backup merged on this device.';}catch{$('transfer').textContent='Could not import this backup.';}e.target.value='';};
+$('file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>8000000)throw Error();merge(session,await readBox(session,JSON.parse(await file.text())));await persist(session);cloud.edited();draw();$('transfer').textContent='Backup merged on this device.';}catch{$('transfer').textContent='Could not import this backup.';}e.target.value='';};
 $('share').onclick=async()=>{try{const box=await pack(session);const url=location.href.split('#')[0]+'#tracker='+base64(enc.encode(JSON.stringify(box)));if(url.length>14000){$('transfer').textContent='This tracker is too large for a link. Use Export backup.';return;}
   if(navigator.share)await navigator.share({title:'SFCC jobs',url});else await navigator.clipboard.writeText(url);
   $('transfer').textContent=navigator.share?'Transfer link ready.':'Encrypted transfer link copied.';
 }catch(e){if(e.name!=='AbortError')$('transfer').textContent='Sharing is unavailable here. Use Export backup.';}};
-window.addEventListener('storage',async e=>{if(session&&e.key===dataKey&&e.newValue){try{if(merge(session,await readBox(session,JSON.parse(e.newValue))))draw();}catch{}}});
+window.addEventListener('storage',async e=>{if(session&&e.key===dataKey&&e.newValue){try{if(merge(session,await readBox(session,JSON.parse(e.newValue)))){draw();cloud?.edited();}}catch{}}});

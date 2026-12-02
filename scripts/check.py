@@ -1,6 +1,8 @@
-"""Check both mobile navigation and cross-device recovery using temporary test credentials."""
+"""Check the board in two independent browsers using temporary credentials and a local database."""
 import base64
 import hashlib
+import hmac
+import subprocess
 import json
 import secrets
 import tempfile
@@ -14,6 +16,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from build import publish
 from feeds import eligible
+from check_cloud import postgres_tracker
 
 def elt(browser, element):
     return browser.find_element(By.ID, element)
@@ -34,53 +37,136 @@ def browser():
 
 assert all(eligible(x) for x in ("Bengaluru · Hybrid","Karnataka","Mysuru","Remote · India"))
 assert not any(eligible(x) for x in ("India","US Remote","Pune, India - hybrid","Remote, Chennai, India","Remote"))
-with tempfile.TemporaryDirectory() as tmp:
-    path=Path(tmp)
-    password=secrets.token_urlsafe(20)
-    r=json.loads(Path("site/reader.json").read_text())
-    secret=hashlib.pbkdf2_hmac("sha256",password.encode(),r["salt"].encode(),r["rounds"])
-    point=ec.derive_private_key(int.from_bytes(secret,"big"),ec.SECP256R1()).public_key().public_numbers()
-    r.update(x=f"{point.x:064x}",y=f"{point.y:064x}")
-    jobs=[dict(url=f"https://example.org/job/{n}",company="Test employer",title=f"Test SFCC role {n}",location="Bengaluru",status="Employer listing") for n in range(2)]
-    publish(path,jobs,r)
-    assert "Test employer" not in (path/"board.json").read_text()
+def card(driver, index, part):
+    return driver.find_elements(By.CSS_SELECTOR, "article.job-card")[index].find_element(By.CSS_SELECTOR, f'[data-part="{part}"]')
+
+def test_device(url):
+    driver = browser()
+    # Keep the production HTTPS-only project validator. Route its RPC to our local test database.
+    driver.execute_cdp_cmd("Page.addScriptToEvaluateOnNewDocument", {"source": """
+        const nativeFetch = window.fetch.bind(window);
+        window.fetch = (input, init) => {
+          if (input === 'https://board-test.supabase.co/rest/v1/rpc/sfcc_tracker_sync') {
+            if (window.simulateOffline) return Promise.reject(new TypeError('Offline'));
+            return nativeFetch('/test-rpc', init);
+          }
+          return nativeFetch(input, init);
+        };
+    """})
+    driver.get(url)
+    return driver
+
+def sync_now(driver):
+    driver.execute_script("document.getElementById('retry').click()")
+
+def synced(driver):
+    wait(driver,lambda d:elt(d,"cloud-status").text=="Synced to Supabase")
+
+with tempfile.TemporaryDirectory() as tmp, postgres_tracker(Path(tmp)) as (sql, exchange):
+    root = Path(tmp) / "public"
+    password = secrets.token_urlsafe(20)
+    reader = json.loads(Path("site/reader.json").read_text())
+    def derive(salt):
+        return hashlib.pbkdf2_hmac("sha256", password.encode(), salt.encode(), reader["rounds"])
+    point = ec.derive_private_key(int.from_bytes(derive(reader["salt"]),"big"),ec.SECP256R1()).public_key().public_numbers()
+    reader.update(x=f"{point.x:064x}",y=f"{point.y:064x}")
+    project = "https://board-test.supabase.co"
+    digest = hmac.digest(derive(reader["salt"]+"/tracker-sync-v1"), ("sfcc-tracker-sync-v1/"+project).encode(), "sha256")
+    proof = base64.urlsafe_b64encode(digest).decode().rstrip("=")
+    setup = Path("site/tracker.sql").read_text().replace("__SFCC_VERIFIER__", hashlib.sha256(proof.encode()).hexdigest())
+    sql(setup)
+    read = {"proof":proof,"expected_version":None,"payload":None}
+    def must_deny(action):
+        try: action()
+        except subprocess.CalledProcessError: return
+        raise AssertionError("Unauthorized tracker access succeeded")
+    must_deny(lambda: exchange({**read, "proof":"x"*43}))
+    must_deny(lambda: sql("set role anon; select * from sfcc_jobboard_private.tracker"))
+    fixture = {"format":"sfcc-private-tracker-v1","iv":"iv","data":"encrypted test"}
+    write = {**read,"expected_version":0,"payload":fixture}
+    assert exchange(write)["accepted"]
+    assert not exchange(write)["accepted"]
+    sql(setup)
+    assert exchange(read)["box"] == fixture
+    # Reset just this disposable fixture before the browser exercise.
+    sql("update sfcc_jobboard_private.tracker set version=0, box=null")
+    jobs = [dict(url=f"https://example.org/job/{n}",company="Test employer",title=f"Test SFCC role {n}",
+                 location="Bengaluru",status="Employer listing") for n in range(2)]
+    publish(root,jobs,reader)
+    assert "Test employer" not in (root/"board.json").read_text()
     class Handler(SimpleHTTPRequestHandler):
         def log_message(self,*args): pass
-    server=ThreadingHTTPServer(("127.0.0.1",0),partial(Handler,directory=str(path)))
+        def do_POST(self):
+            if self.path != "/test-rpc":
+                self.send_error(404)
+                return
+            try:
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                result = exchange(body)
+            except (ValueError,KeyError,subprocess.CalledProcessError):
+                self.send_error(403)
+                return
+            self.send_response(200)
+            self.send_header("Content-Type","application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps(result).encode())
+    server = ThreadingHTTPServer(("127.0.0.1",0), partial(Handler,directory=str(root)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
-    url=f"http://127.0.0.1:{server.server_port}/"
-    a=browser()
+    url = f"http://127.0.0.1:{server.server_port}/"
+    a = test_device(url)
     try:
-        a.get(url)
         assert a.title=="SFCC jobs" and not elt(a,"app").is_displayed()
         elt(a,"pass").send_keys("wrong")
         elt(a,"unlock").click()
         wait(a,lambda d:"Incorrect" in elt(d,"message").text)
         elt(a,"pass").clear()
         login(a,password)
-        assert elt(a,"position").text=="Job 1 of 2"
-        elt(a,"next").click()
-        assert elt(a,"title").text=="Test SFCC role 1"
-        elt(a,"prev").click()
-        elt(a,"applied").click()
-        elt(a,"notes").send_keys("Private follow-up")
+        assert elt(a,"position").text=="2 jobs"
+        for width in (390,1280):
+            a.set_window_size(width,844)
+            first, second = [node.rect for node in a.find_elements(By.CSS_SELECTOR,"article.job-card")]
+            assert first["x"]==second["x"] and second["y"]>=first["y"]+first["height"]-1
+        card(a,1,"notes").send_keys("Private follow-up")
+        card(a,0,"applied").click()
         wait(a,lambda d:"Saved on this device" in elt(d,"feedback").text)
+        assert not card(a,1,"applied").is_selected() and not card(a,0,"notes").get_attribute("value")
         elt(a,"lock").click()
         wait(a,lambda d:elt(d,"gate").is_displayed())
         login(a,password)
-        assert elt(a,"notes").get_attribute("value")=="Private follow-up" and elt(a,"applied").is_selected()
-        data=a.execute_script("return Object.entries(localStorage).find(([key])=>key.startsWith('sfcc-private-tracker'))[1]")
+        assert card(a,1,"notes").get_attribute("value")=="Private follow-up" and card(a,0,"applied").is_selected()
+        data=a.execute_script("return localStorage.getItem(dataKey)")
         assert "Private follow-up" not in data
         token=base64.urlsafe_b64encode(data.encode()).decode().rstrip("=")
-        b=browser()
+        # Enable deployment-wide sync after local-only data already exists.
+        (root/"sync-config.json").write_text(json.dumps({"url":project,"key":"sb_publishable_test"}))
+        a.refresh()
+        login(a,password)
+        synced(a)
+        b = test_device(url)
         try:
-            b.get(url+"#tracker="+token)
             login(b,password)
-            assert elt(b,"notes").get_attribute("value")=="Private follow-up" and elt(b,"applied").is_selected()
-            assert "#" not in b.current_url
-        finally:
-            b.quit()
+            synced(b)
+            assert card(b,1,"notes").get_attribute("value")=="Private follow-up"
+            assert card(b,0,"applied").is_selected()
+            b.execute_script("window.simulateOffline=true")
+            card(b,1,"saved").click()
+            card(a,0,"notes").send_keys("Laptop update")
+            synced(a)
+            b.execute_script("window.simulateOffline=false")
+            sync_now(b)
+            synced(b)
+            wait(b,lambda d:card(d,0,"notes").get_attribute("value")=="Laptop update")
+            sync_now(a)
+            wait(a,lambda d:card(d,1,"saved").get_attribute("aria-pressed")=="true")
+            assert "Private follow-up" not in json.dumps(exchange(read))
+            assert "Laptop update" not in json.dumps(exchange(read))
+            b.get(url+"#tracker="+token)
+            b.refresh()
+            if elt(b,"gate").is_displayed(): login(b,password)
+            synced(b)
+            assert "#" not in b.current_url and card(b,1,"saved").get_attribute("aria-pressed")=="true"
+        finally: b.quit()
     finally:
         a.quit()
         server.shutdown()
-print("Passed region, lock, single-card navigation, encrypted storage, reload and device transfer checks.")
+print("Passed stacked layout, device persistence, password, encrypted cloud sync, offline merge and access checks.")

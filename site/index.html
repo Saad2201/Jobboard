@@ -1,9 +1,24 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101915"><meta name="referrer" content="no-referrer"><title>SFCC jobs</title><link rel="stylesheet" href="./style.css"><script src="./board.js" defer></script></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101915"><meta name="referrer" content="no-referrer"><title>SFCC jobs</title><link rel="stylesheet" href="./style.css"><script src="./cloud.js" defer></script><script src="./board.js" defer></script></head>
 <body><header><div class="brand"><b aria-hidden="true">↗</b> SFCC jobs</div><button id="lock" hidden>Lock board</button></header>
 <main><section id="gate"><span class="symbol" aria-hidden="true">↗</span><h1>SFCC jobs</h1><p>Your private job board</p><form id="login"><label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password" required><button class="primary" id="unlock">Unlock board →</button><p role="status" id="message"></p></form><noscript>Enable JavaScript to unlock your board.</noscript></section>
 <section id="app" hidden><h1>SFCC jobs</h1><p>Karnataka &amp; fully remote</p><div class="controls"><label>View<select id="view"><option value="open">Open jobs</option><option value="todo">Not applied</option><option value="applied">Applied</option><option value="notes">With notes</option><option value="saved">Saved jobs</option><option value="other">Closed or unverified</option></select></label><label>Search<input type="search" id="search" placeholder="Role, employer or skill"></label></div>
-<nav aria-label="Job navigation"><span id="position" aria-live="polite"></span><div><button id="prev" aria-label="Previous job">←</button> <button id="next" aria-label="Next job">→</button></div></nav>
-<article id="card" hidden><div class="top"><strong id="company"></strong><span id="status"></span></div><h2 id="title"></h2><div id="place"></div><p id="summary"></p><small id="dates"></small><div class="actions"><a id="apply" class="primary" target="_blank" rel="noopener noreferrer">Open application ↗</a><label class="check"><input type="checkbox" id="applied"> Applied</label><button id="save" aria-pressed="false">Save</button></div><label for="notes">My notes</label><textarea id="notes" rows="3" maxlength="8000" placeholder="Follow-up, interview date or a reminder…"></textarea></article>
-<p id="empty" hidden>No matching jobs. Try another view or search.</p><p role="status" id="feedback"></p>
-<details><summary>Phone &amp; laptop</summary><p>Send an encrypted copy to your other device. Open the link there and unlock the board to merge your edits. For a larger tracker, use a backup file.</p><div class="actions"><button id="share">Share tracker link</button><button id="export">Export backup</button><button id="import">Import backup</button><input type="file" id="file" accept="application/json,.json" hidden></div><p id="transfer" role="status"></p></details>
+<div class="list-meta"><span id="position" aria-live="polite"></span><a href="#device-settings" id="sync-link">Device sync</a></div>
+<div class="tracker-status"><span id="feedback" role="status"></span><span id="cloud-status" role="status"></span></div>
+<div id="cards" class="job-list"></div>
+<template id="job-template"><article class="job-card">
+  <div class="top"><strong data-part="company"></strong><span data-part="status"></span></div>
+  <h2 data-part="title"></h2><div class="place" data-part="location"></div><p data-part="note"></p><small data-part="dates"></small>
+  <div class="actions"><a data-part="apply" class="primary" target="_blank" rel="noopener noreferrer">Open application ↗</a><label class="check"><input type="checkbox" data-part="applied"> Applied</label><button data-part="saved" aria-pressed="false">Save</button></div>
+  <label class="note-label">My notes<textarea data-part="notes" rows="2" maxlength="8000" placeholder="Add a follow-up or reminder…"></textarea></label>
+</article></template>
+<p id="empty" hidden>No matching jobs. Try another view or search.</p>
+<details id="device-settings"><summary>Phone &amp; laptop</summary>
+<p id="sync-help">Use the same Supabase project on both devices to sync notes, saved jobs and applied marks.</p>
+<form id="sync-settings"><label>Project URL<input id="project-url" type="url" placeholder="https://your-project.supabase.co" required autocomplete="off" spellcheck="false"></label>
+<label>Publishable key<input id="project-key" required autocomplete="off" spellcheck="false"></label>
+<div class="actions"><button type="submit">Connect sync</button><button type="button" id="setup-sql">Copy setup SQL</button></div></form>
+<p id="setup-status" role="status"></p>
+<p id="setup-hint">For a new project, enter its URL and publishable key, copy the setup SQL and run it once in the project’s SQL Editor. Then connect sync.</p>
+<div class="actions"><button id="retry" hidden>Sync now</button></div>
+<h3>Encrypted backup</h3><p>Transfer a copy manually or keep a backup file.</p><div class="actions"><button id="share">Share tracker link</button><button id="export">Export backup</button><button id="import">Import backup</button><input type="file" id="file" accept="application/json,.json" hidden></div><p id="transfer" role="status"></p></details>
 </section></main></body></html>

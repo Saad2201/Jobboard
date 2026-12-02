@@ -18,7 +18,7 @@ def encode(data):
 
 def publish(directory, jobs, reader):
     directory.mkdir(exist_ok=True, parents=True)
-    for src in ("index.html", "style.css", "board.js"):
+    for src in ("index.html", "style.css", "board.js", "cloud.js", "tracker.sql", "sync-config.json"):
         shutil.copyfile(Path("site") / src, directory / src)
     (directory / ".nojekyll").touch()
     recipient = ec.EllipticCurvePublicNumbers(int(reader["x"],16), int(reader["y"],16), ec.SECP256R1()).public_key()
