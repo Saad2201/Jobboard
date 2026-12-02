@@ -28,10 +28,10 @@
 
 ## Unverified
 
+- **WillWare Technologies** · [SFCC Developer](<https://in.linkedin.com/jobs/view/salesforce-at-willware-technologies-4487750463>) · Bengaluru · Hybrid
 - **Accenture** · [Salesforce Commerce Cloud opening](<https://www.accenture.com/in-en/careers/jobdetails?id=ATCI-R1-S2045314_en>) · Location to confirm
 - **GSPANN Technologies** · [SFCC Developer](<https://cutshort.io/job/SFCC-Developer-Hyderabad-Delhi-Gurugram-Noida-Ghaziabad-Faridabad-Pune-GSPANN-Technologies-CxJQjCB7>) · Location to confirm
 - **Innova ESI** · [Salesforce B2C Commerce Cloud Developer](<https://in.linkedin.com/jobs/view/salesforce-b2c-commerce-cloud-developer-at-innova-esi-4494600860>) · Location to confirm
-- **WillWare Technologies** · [SFCC Developer](<https://in.linkedin.com/jobs/view/salesforce-at-willware-technologies-4487750463>) · Location to confirm
 - **Aptita** · [Salesforce Commerce Cloud Developer](<https://www.hirist.com/j/salesforce-commerce-cloud-developer-1672692>) · Mumbai
 - **Runmap Infotech** · [Senior Developer, Salesforce Commerce Cloud](<https://www.hirist.tech/j/senior-developer-salesforce-commerce-cloud-1685300>) · Location to confirm
 - **dentsu / Merkle** · [SFCC Back End Developer](<https://dentsuaegis.wd3.myworkdayjobs.com/en-US/DAN_GLOBAL/job/Back-End-Developer_R1129818-1>) · Pune
