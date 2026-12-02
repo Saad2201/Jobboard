@@ -1,0 +1,76 @@
+name: Refresh and publish job board
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: sfcc-job-board
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    outputs:
+      publish: ${{ steps.persist.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check employer feeds and build the portal
+        run: python3 scripts/build.py
+      - name: Check the rendered board in Chromium
+        run: |
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --dump-dom "file://$PWD/public/index.html" > "$RUNNER_TEMP/board.html"
+          python3 scripts/check.py "$RUNNER_TEMP/board.html"
+      - name: Record listing changes
+        id: persist
+        shell: bash
+        run: |
+          git add -- data/feeds.json data/health.json OPENINGS.md
+          if git diff --cached --quiet && [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh public SFCC listings'
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.persist.outputs.publish == 'true'
+        with:
+          path: public
+  deploy:
+    needs: refresh
+    if: needs.refresh.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Check the public page
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for attempt in {1..12}; do
+            if curl --fail --silent --show-error --location --max-time 15 "${PAGE_URL}?run=${GITHUB_RUN_ID}" -o "$RUNNER_TEMP/public.html" && grep -q 'SFCC developer openings' "$RUNNER_TEMP/public.html"; then
+              echo "Public job board verified at $PAGE_URL" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1

@@ -1,0 +1,380 @@
+[
+  {
+    "company": "WillWare Technologies",
+    "title": "SFCC Developer",
+    "url": "https://in.linkedin.com/jobs/view/salesforce-at-willware-technologies-4487750463",
+    "status": "Unverified",
+    "firstSeen": "2026-12-01",
+    "location": "",
+    "rank": 2
+  },
+  {
+    "company": "Accenture",
+    "title": "Salesforce Commerce Cloud opening",
+    "url": "https://www.accenture.com/in-en/careers/jobdetails?id=ATCI-R1-S2045314_en",
+    "status": "Unverified",
+    "firstSeen": "2026-12-01",
+    "location": "",
+    "rank": 2,
+    "note": "The original requisition redirects to a general career search.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "Retail Insights",
+    "title": "Software Engineer, Commerce Cloud",
+    "url": "https://in.linkedin.com/jobs/view/software-engineer-commerce-cloud-at-retail-insights-4495049722",
+    "status": "Portal listing",
+    "firstSeen": "2026-12-01",
+    "location": "Bengaluru",
+    "rank": 1,
+    "note": "SFRA and SiteGenesis development, custom cartridges and storefront integrations.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "Innova ESI",
+    "title": "Salesforce B2C Commerce Cloud Developer",
+    "url": "https://in.linkedin.com/jobs/view/salesforce-b2c-commerce-cloud-developer-at-innova-esi-4494600860",
+    "status": "Unverified",
+    "firstSeen": "2026-12-01",
+    "location": "",
+    "rank": 2
+  },
+  {
+    "company": "KogniVera",
+    "title": "Senior Salesforce Developer",
+    "url": "https://in.linkedin.com/jobs/view/senior-salesforce-developer-at-kognivera-4486336599",
+    "status": "Portal listing",
+    "firstSeen": "2026-12-01",
+    "location": "Bengaluru",
+    "rank": 1,
+    "note": "4+ years. Page Designer, Business Manager and SCAPI. Compare the client and requisition with the other KogniVera listing before applying.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "Perigeon Software",
+    "title": "Salesforce Developer, SFCC/SFRA",
+    "url": "https://www.shine.com/jobs/salesforce-developer-sfccsfra/perigeon-software/19884587",
+    "status": "Portal listing",
+    "firstSeen": "2026-12-01",
+    "location": "Ahmedabad",
+    "rank": 2,
+    "note": "4–6 years. SFRA, ISML and server-side JavaScript.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "Cloud Odyssey IT Solutions",
+    "title": "SFCC B2C Developer",
+    "url": "https://www.iitjobs.com/job/sfcc-b2c-developer-bangalore-karnataka-india-264328",
+    "status": "Portal listing",
+    "firstSeen": "2026-12-01",
+    "location": "Bengaluru",
+    "rank": 1,
+    "note": "2–5 years of hands-on SFCC. Includes SFRA storefront development.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "GSPANN Technologies",
+    "title": "SFCC Developer",
+    "url": "https://cutshort.io/job/SFCC-Developer-Hyderabad-Delhi-Gurugram-Noida-Ghaziabad-Faridabad-Pune-GSPANN-Technologies-CxJQjCB7",
+    "status": "Unverified",
+    "firstSeen": "2026-12-01",
+    "location": "",
+    "rank": 2
+  },
+  {
+    "company": "Chalhoub Group",
+    "title": "Software Engineer – Ecommerce SFCC",
+    "url": "https://careers.chalhoubgroup.com/jobs/8435470-software-engineer-ecommerce-sfcc",
+    "status": "Employer listing",
+    "firstSeen": "2026-12-01",
+    "location": "Bengaluru",
+    "rank": 0,
+    "note": "3+ years. SFRA, ISML, jQuery and Business Manager. The role also covers full-stack integrations.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "VML / WPP Enterprise Solutions",
+    "title": "SFCC Frontend Developer",
+    "url": "https://job-boards.greenhouse.io/vmlenterprisesolutions/jobs/8923137002",
+    "status": "Employer listing",
+    "firstSeen": "2026-12-01",
+    "location": "Mumbai",
+    "rank": 1,
+    "note": "SFRA, ISML, OCAPI and SCAPI. Also asks for React, PWA Kit and team leadership.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "Infosys",
+    "title": "Technology Analyst",
+    "url": "https://in.indeed.com/viewjob?jk=7d4238b2b9731d39",
+    "status": "Portal listing",
+    "firstSeen": "2026-12-01",
+    "location": "Telangana",
+    "rank": 2,
+    "note": "Demandware, SFRA and ecommerce development.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "Infosys",
+    "title": "SFCC Full Stack Developer",
+    "url": "https://in.indeed.com/viewjob?jk=7cedfca46da4124f",
+    "status": "Closed",
+    "firstSeen": "2026-12-01",
+    "location": "Pune",
+    "rank": 4,
+    "note": "Indeed marks this SFCC Full Stack Developer listing expired.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "Qloron",
+    "title": "Salesforce Commerce Cloud DevOps / Frontend Engineer",
+    "url": "https://in.linkedin.com/jobs/view/salesforce-commerce-cloud-devops-frontend-engineer-at-qloron-pvt-ltd-4441199411",
+    "status": "Portal listing",
+    "firstSeen": "2026-12-01",
+    "location": "Bengaluru",
+    "rank": 2,
+    "note": "3–6 years. Combines Salesforce Commerce Cloud frontend engineering with DevOps.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "DEPT®",
+    "title": "Salesforce Commerce Cloud Developer",
+    "url": "https://job-boards.greenhouse.io/dept/jobs/5950144",
+    "status": "Employer listing",
+    "firstSeen": "2026-12-01",
+    "location": "Mumbai",
+    "rank": 2,
+    "note": "Borivali East. Requires 5+ years specifically in SFCC B2C, one B2C project, SFRA and JavaScript. Some shift work.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "Altimetrik",
+    "title": "Engineer – Salesforce Engineering",
+    "url": "https://in.indeed.com/viewjob?jk=fd70a011a7abf165",
+    "status": "Portal listing",
+    "firstSeen": "2026-12-01",
+    "location": "Bengaluru",
+    "rank": 2,
+    "note": "SFRA controllers, ISML and pipelines.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "Charles & Keith Group",
+    "title": "Senior Salesforce Commerce Cloud Developer",
+    "url": "https://in.linkedin.com/jobs/view/senior-salesforce-commerce-cloud-developer-remote-at-charles-keith-group-4480770727",
+    "status": "Portal listing",
+    "firstSeen": "2026-12-01",
+    "location": "India · Remote",
+    "rank": 2,
+    "note": "India-listed remote role. Check the senior-level requirements in the posting.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "EPAM Systems",
+    "title": "Senior SFCC Developer",
+    "url": "https://careers.epam.com/en/vacancy/senior-sfcc-developer-blteu2j88p7pq9vjgmb_en",
+    "status": "Employer listing",
+    "firstSeen": "2026-12-01",
+    "location": "Bengaluru and other India offices",
+    "rank": 3,
+    "note": "Backend-oriented SFCC role. Offices include Pune, Chennai, Hyderabad, Gurugram and Coimbatore.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "TekBon Software Solutions",
+    "title": "Salesforce Commerce Cloud Developer",
+    "url": "https://in.indeed.com/viewjob?jk=7ca597e235943dcc",
+    "status": "Portal listing",
+    "firstSeen": "2026-12-01",
+    "location": "Hyderabad",
+    "rank": 3,
+    "note": "3–6 years in backend Salesforce Commerce Cloud development and support.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "Deqode",
+    "title": "Salesforce B2C Commerce Developer",
+    "url": "https://cutshort.io/job/Salesforce-B2C-Commerce-Developer-Deqode-MiJhmHDj",
+    "status": "Unverified",
+    "firstSeen": "2026-12-01",
+    "location": "",
+    "rank": 4,
+    "note": "A July 2025 posting. Confirm India eligibility and that hiring is still active before applying.",
+    "checked": "2026-12-02",
+    "posted": "2025-07-04"
+  },
+  {
+    "company": "KogniVera",
+    "title": "Salesforce B2C Commerce Developer, OCAPI / SCAPI",
+    "url": "https://builtin.com/job/salesforce-b2c-commerce-developer-ocapi-scapi/12541518",
+    "status": "Unverified",
+    "firstSeen": "2026-12-01",
+    "location": "",
+    "rank": 4,
+    "note": "4–7 years in SFCC. Compare the client and requisition with KogniVera’s Bengaluru posting.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "Runmap Infotech",
+    "title": "Senior Developer, Salesforce Commerce Cloud",
+    "url": "https://www.hirist.tech/j/senior-developer-salesforce-commerce-cloud-1685300",
+    "status": "Unverified",
+    "firstSeen": "2026-12-01",
+    "location": "",
+    "rank": 3
+  },
+  {
+    "company": "VML / WPP Enterprise Solutions",
+    "title": "SFCC Backend Developer",
+    "url": "https://job-boards.greenhouse.io/vmlenterprisesolutions/jobs/8923141002",
+    "status": "Employer listing",
+    "firstSeen": "2026-12-01",
+    "location": "Mumbai",
+    "rank": 4,
+    "note": "Server-side JavaScript, SFRA and enterprise integrations. Primarily a backend role.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "Globant",
+    "title": "Salesforce Commerce Cloud Back End Developer",
+    "url": "https://career.globant.com/job/661284_gap_salesforce-commerce-cloud-back-end-developer_analyst-sr/76983",
+    "status": "Employer listing",
+    "firstSeen": "2026-12-01",
+    "location": "Hyderabad",
+    "rank": 4,
+    "note": "Onsite. 5–8 years and backend SFCC development.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "Chalhoub Group",
+    "title": "Senior Software Engineer – Ecommerce SFCC",
+    "url": "https://careers.chalhoubgroup.com/jobs/8435369-senior-software-engineer-ecommerce-sfcc",
+    "status": "Employer listing",
+    "firstSeen": "2026-12-01",
+    "location": "Bengaluru",
+    "rank": 4,
+    "note": "5+ years in ecommerce engineering. Requires an SFCC Architect certification, full-stack experience and mentoring.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "Uplers",
+    "title": "Lead Engineer, Salesforce Commerce Cloud",
+    "url": "https://in.linkedin.com/jobs/view/lead-engineer-salesforce-commerce-cloud-at-uplers-4494145999",
+    "status": "Unverified",
+    "firstSeen": "2026-12-01",
+    "location": "",
+    "rank": 4
+  },
+  {
+    "company": "Ranosys",
+    "title": "SFCC Developer",
+    "url": "https://www.ranosys.com/sg/about-us/career/current-openings/sfcc-developer-job/",
+    "status": "Unverified",
+    "firstSeen": "2026-12-01",
+    "location": "",
+    "rank": 4
+  },
+  {
+    "company": "Valtech",
+    "title": "SFCC B2C Developer / Senior Developer",
+    "url": "https://www.valtech.com/en-in/career/jobs/salesforce-commerce-cloud-sfcc-b2c-developer-senior-developer-frontend-integration-5992849/",
+    "status": "Closed",
+    "firstSeen": "2026-12-01",
+    "location": "",
+    "rank": 4,
+    "note": "Valtech says the position is no longer available.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "dentsu / Merkle",
+    "title": "Frontend Developer",
+    "url": "https://dentsuaegis.wd3.myworkdayjobs.com/en-US/DAN_GLOBAL/job/DGS-India---Bengaluru---Manyata-N1-Block/Front-End-Developer_R1124630-5?source=iProspect",
+    "status": "Unverified",
+    "firstSeen": "2026-12-01",
+    "location": "",
+    "rank": 4
+  },
+  {
+    "company": "Royal Cyber",
+    "title": "SFCC opening · 7879046",
+    "url": "https://royalcyber.zohorecruit.com/recruit/PortalDetail.na?digest=msty8U2MVqVsLT0cOeyvOeSrIaKU9VMYnW.hFP5gWOA-&embedsource=CareerSite&iframe=true&jobid=287542000047879046&widgetid=287542000000067217",
+    "status": "Unverified",
+    "firstSeen": "2026-12-01",
+    "location": "",
+    "rank": 4
+  },
+  {
+    "company": "Royal Cyber",
+    "title": "SFCC opening · 7886064",
+    "url": "https://royalcyber.zohorecruit.com/recruit/PortalDetail.na?digest=msty8U2MVqVsLT0cOeyvOeSrIaKU9VMYnW.hFP5gWOA-&embedsource=CareerSite&iframe=true&jobid=287542000047886064&widgetid=287542000000067217",
+    "status": "Unverified",
+    "firstSeen": "2026-12-01",
+    "location": "",
+    "rank": 4
+  },
+  {
+    "company": "HCLTech",
+    "title": "Technical Lead",
+    "url": "https://careers.hcltech.com/job/Technical-Lead/179567-en_US/",
+    "status": "Closed",
+    "firstSeen": "2026-12-01",
+    "location": "",
+    "rank": 4,
+    "note": "HCLTech says the position is unavailable.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "Snowrelic",
+    "title": "Salesforce Commerce Cloud Developer",
+    "url": "https://in.linkedin.com/jobs/view/salesforce-commerce-cloud-sfcc-developer-%E2%80%93-india-at-snowrelic-inc-4483730957",
+    "status": "Unverified",
+    "firstSeen": "2026-12-01",
+    "location": "",
+    "rank": 4
+  },
+  {
+    "company": "Dautom",
+    "title": "SFCC Frontend UI",
+    "url": "https://www.careers-page.com/dautom/job/L776X86X",
+    "status": "Employer listing",
+    "firstSeen": "2026-12-02",
+    "location": "Pune",
+    "rank": 1,
+    "note": "SFRA storefront UI, jQuery and Page Designer. Also asks for React. Dautom is recruiting for an unnamed client.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "Experis IT",
+    "title": "Salesforce Commerce Cloud Developer",
+    "url": "https://www.hirist.com/j/salesforce-commerce-cloud-developer-1681920",
+    "status": "Portal listing",
+    "firstSeen": "2026-12-02",
+    "location": "Bengaluru",
+    "rank": 2,
+    "note": "3–5 years. Agency listing for an SFRA and JavaScript role. Confirm the end client before a second submission.",
+    "checked": "2026-12-02",
+    "posted": "2026-11-03"
+  },
+  {
+    "company": "Aptita",
+    "title": "Salesforce Commerce Cloud Developer",
+    "url": "https://www.hirist.com/j/salesforce-commerce-cloud-developer-1672692",
+    "status": "Unverified",
+    "firstSeen": "2026-12-02",
+    "location": "Mumbai",
+    "rank": 3,
+    "note": "Agency listing. Confirm the requisition and end client before submitting.",
+    "checked": "2026-12-02"
+  },
+  {
+    "company": "dentsu / Merkle",
+    "title": "SFCC Back End Developer",
+    "url": "https://dentsuaegis.wd3.myworkdayjobs.com/en-US/DAN_GLOBAL/job/Back-End-Developer_R1129818-1",
+    "status": "Unverified",
+    "firstSeen": "2026-12-02",
+    "location": "Pune",
+    "rank": 3,
+    "note": "Workday requisition R1129818. The English application route could not be confirmed.",
+    "checked": "2026-12-02"
+  }
+]
