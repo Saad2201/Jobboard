@@ -5,8 +5,11 @@
     "url": "https://in.linkedin.com/jobs/view/salesforce-at-willware-technologies-4487750463",
     "status": "Unverified",
     "firstSeen": "2026-12-01",
-    "location": "",
-    "rank": 2
+    "location": "Bengaluru · Hybrid",
+    "rank": 2,
+    "checked": "2026-12-02",
+    "note": "Original LinkedIn posting unavailable. Weekday lists Bengaluru, three office days, 3–5 years, SFRA, React and TypeScript. Confirm the opening and end client before submission.",
+    "sourceUrl": "https://jobs.weekday.works/wkdyvsf47e"
   },
   {
     "company": "Accenture",
@@ -89,8 +92,9 @@
     "firstSeen": "2026-12-01",
     "location": "Bengaluru",
     "rank": 0,
-    "note": "3+ years. SFRA, ISML, jQuery and Business Manager. The role also covers full-stack integrations.",
-    "checked": "2026-12-02"
+    "note": "3+ years in enterprise ecommerce. SFRA, ISML, jQuery and Business Manager. SFCC Developer certification and pod migration experience required. Creencia’s Bellandur ad closely matches this requisition; confirm the end client before a second submission. Its salary and shift are agency terms only.",
+    "checked": "2026-12-02",
+    "relatedUrl": "https://in.indeed.com/viewjob?jk=db0853c0849b2930"
   },
   {
     "company": "VML / WPP Enterprise Solutions",
