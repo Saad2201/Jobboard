@@ -11,7 +11,7 @@ import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from cryptography.hazmat.primitives.asymmetric import ec
 from selenium import webdriver
@@ -43,11 +43,6 @@ assert not any(eligible(x) for x in ("India","US Remote","Pune, India - hybrid",
 def check_deployed_sync_settings():
     if os.environ.get("GITHUB_EVENT_NAME") != "push":
         return
-    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
-    changed = {p for commit in event.get("commits", [])
-               for p in commit.get("added", []) + commit.get("modified", [])}
-    if not changed.intersection({"site/sync-config.json", "site/tracker.sql"}):
-        return
     config = json.loads(Path("site/sync-config.json").read_text())
     if not config.get("url"):
         return
@@ -59,8 +54,14 @@ def check_deployed_sync_settings():
         with urlopen(probe, timeout=20):
             raise AssertionError("The deployed tracker accepted an unknown credential")
     except HTTPError as error:
+        if error.code == 429 or error.code >= 500:
+            print(f"Live Supabase endpoint check deferred (HTTP {error.code}).")
+            return
         body = json.load(error)
         assert error.code in (401, 403) and body.get("code") == "42501" and body.get("message") == "Tracker access denied", "Check project URL, key and database setup"
+    except (URLError, TimeoutError):
+        print("Live Supabase endpoint check deferred (network unavailable).")
+        return
     print("Live Supabase sync endpoint reached with its publishable key; unrecognized credential denied.")
 
 
