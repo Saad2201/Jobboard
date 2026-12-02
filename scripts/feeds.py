@@ -19,7 +19,14 @@ SOURCES = {
     "Brillio": ("lever", "brillio-2"),
 }
 B2C = re.compile(r"\b(sfcc|sfra|isml|demandware|pwa\s*kit|b2c\s+commerce|commerce\s+cloud\s+b2c)\b", re.I)
-INDIA = re.compile(r"\b(india|bengaluru|bangalore|mumbai|hyderabad|gurugram|gurgaon|noida|delhi|chennai|pune|kolkata|kochi|ahmedabad|coimbatore|jaipur|indore|bhubaneswar|chandigarh)\b", re.I)
+KARNATAKA = re.compile(r"\b(karnataka|bengaluru|bangalore|mysuru|mysore|mangaluru|mangalore|hubballi|hubli|dharwad|belagavi|belgaum|kalaburagi|gulbarga|udupi|manipal|shivamogga|shimoga|tumakuru|tumkur|ballari|bellary|hassan|vijayapura|davangere|davanagere|raichur|bagalkot|bidar|chikkamagaluru|chikmagalur|kolar|hosapete|hospet|madikeri|kodagu|koppal|gadag|haveri|karwar|mandya|ramanagara|yadgir|chamarajanagar|chikkaballapur|chitradurga)\b", re.I)
+
+def eligible(place):
+    if KARNATAKA.search(place):
+        return True
+    terms = set(re.findall(r"[a-z]+", place.lower()))
+    return {"remote", "india"} <= terms and terms <= {"remote","india","from","in","anywhere","fully","within","work","across","pan","nationwide","only"}
+
 ENGINEER = re.compile(r"\b(develop(?:er|ment)|engineer(?:ing)?|technical|consultant|programmer)\b", re.I)
 EXCLUDE = re.compile(r"\b(qa|quality assurance|test(?:er|ing)?|sales executive|business analyst|marketing manager|architect|project manager)\b", re.I)
 SPECIFIC_TITLE = re.compile(r"\b(sfcc|sfra|demandware|b2c commerce|salesforce commerce cloud|pwa kit)\b", re.I)
@@ -60,7 +67,10 @@ def listings(kind, board):
             categories = job.get("categories", {})
             locations = categories.get("allLocations") or [categories.get("location", "")]
             details = " ".join(item.get("content", "") for item in job.get("lists", []))
-            yield (job["text"], ", ".join(locations), job.get("descriptionPlain", "") + " " + details, job["hostedUrl"], "")
+            place = ", ".join(locations)
+            if job.get("workplaceType") == "remote" and place.lower().strip() == "india":
+                place = "Remote · India"
+            yield (job["text"], place, job.get("descriptionPlain", "") + " " + details, job["hostedUrl"], "")
         if len(page) < 100:
             return
     raise ValueError("Lever pagination incomplete")
@@ -74,7 +84,7 @@ def key(url):
 def scan(company, spec):
     rows = {}
     for title, place, body, url, posted in listings(*spec):
-        if not INDIA.search(place) or EXCLUDE.search(title) or not ENGINEER.search(title):
+        if not eligible(place) or EXCLUDE.search(title) or not ENGINEER.search(title):
             continue
         if urlsplit(url).scheme != "https":
             continue
@@ -147,4 +157,4 @@ def merge(curated, state, health):
     for row in jobs.values():
         if row["status"] in ("Employer listing", "Portal listing") and row.get("checked", "") < cutoff:
             row["status"] = "Unverified"
-    return sorted(jobs.values(), key=lambda j: (j["rank"], 0 if re.search("bengaluru|bangalore",j.get("location",""),re.I) else 1, j["company"]))
+    return sorted((j for j in jobs.values() if eligible(j.get("location",""))), key=lambda j: (j["rank"], 0 if re.search("bengaluru|bangalore",j.get("location",""),re.I) else 1, j["company"]))

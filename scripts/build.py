@@ -1,95 +1,55 @@
-"""Build a self-contained, mobile-friendly board with usable links even without JS."""
+"""Package the public job data for the password holder using their P-256 public key."""
 import argparse
-from collections import Counter
-from datetime import datetime
-from html import escape
+import base64
+import hashlib
+import json
+import os
+import shutil
 from pathlib import Path
 from urllib.parse import urlsplit
-from feeds import DATA, IST, SOURCES, TODAY, key, load_json, merge, refresh
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from feeds import DATA, TODAY, load_json, merge, refresh, write_json
 
-ROOT = Path(__file__).resolve().parents[1]
-STATUSES = ("Employer listing", "Portal listing", "Unverified", "Closed")
+def encode(data):
+    return base64.b64encode(data).decode("ascii")
 
-def safe_link(value):
-    if urlsplit(value).scheme != "https" or not urlsplit(value).netloc:
-        raise ValueError(f"Invalid listing URL: {value}")
-    return escape(value, quote=True)
-
-def card(job):
-    status = job["status"]
-    title = escape(job["title"])
-    company = escape(job["company"])
-    location = escape(job.get("location") or "Location to confirm")
-    note = escape(job.get("note") or "Open the original listing to confirm the role, location and application route.")
-    date = escape(job.get("posted") or "Not stated")
-    checked = escape(job.get("checked") or "Pending")
-    url = safe_link(job["url"])
-    source = escape(urlsplit(job["url"]).hostname.removeprefix("www."))
-    label = {"Employer listing":"Apply on employer site","Portal listing":"Apply on job portal","Unverified":"Check listing","Closed":"View source"}[status]
-    return f"""<article class="card" data-status="{escape(status)}" data-place="{location}" data-id="{url}">
-    <header><span>{company}</span><span class="place">{location}</span></header>
-    <h3>{title}</h3><p class="note">{note}</p>
-    <p class="meta">{escape(status)} · {source}</p>
-    <details><summary>Listing dates</summary><p>Posted: {date}<br>First seen: {escape(job["firstSeen"])}<br>Last checked: {checked}</p></details>
-    <footer><a href="{url}" target="_blank" rel="noopener noreferrer">{label} ↗</a>
-    <button type="button" class="save" aria-label="Save {title} at {company}" aria-pressed="false" hidden>Save</button></footer></article>"""
-
-def publish(jobs, health):
-    output = ROOT / "public"
-    output.mkdir(exist_ok=True)
-    counted = Counter(job["status"] for job in jobs)
-    groups = []
-    for label, states in (("Open listings", STATUSES[:2]), ("Needs verification", ("Unverified",)), ("Closed listings", ("Closed",))):
-        section = "".join(card(j) for j in jobs if j["status"] in states)
-        groups.append(f'<section class="group"><h2>{label}</h2><div class="grid">{section}</div></section>')
-    active = sum(counted[x] for x in STATUSES[:2])
-    stamp = datetime.now(IST).strftime("%d %b %Y, %H:%M IST")
-    sources = " · ".join(escape(name) + ": " + escape(health.get(name, "Pending")) for name in SOURCES)
-    template = (ROOT / "site/template.html").read_text(encoding="utf-8")
-    values = dict(CARDS="".join(groups), COUNT=str(active), STAMP=stamp, SOURCES=sources)
-    for name, value in values.items():
-        marker = "{{" + name + "}}"
-        if marker not in template:
-            raise ValueError(f"Missing template marker {marker}")
-        template = template.replace(marker, value)
-    (output / "index.html").write_text(template, encoding="utf-8")
-    (output / ".nojekyll").touch()
-
-    lines = ["# SFCC India openings", "", "[Open the interactive board](https://saad2201.github.io/Jobboard/)", ""]
-    for status in STATUSES:
-        lines.extend(["## " + status, ""])
-        for job in jobs:
-            if job["status"] == status:
-                title = job["title"].replace("[", "").replace("]", "")
-                place = job.get("location") or "Location to confirm"
-                lines.append(f'- **{job["company"]}** · [{title}](<{job["url"]}>) · {place}')
-        lines.append("")
-    (ROOT / "OPENINGS.md").write_text("\n".join(lines), encoding="utf-8")
+def publish(directory, jobs, reader):
+    directory.mkdir(exist_ok=True, parents=True)
+    for src in ("index.html", "style.css", "board.js"):
+        shutil.copyfile(Path("site") / src, directory / src)
+    (directory / ".nojekyll").touch()
+    recipient = ec.EllipticCurvePublicNumbers(int(reader["x"],16), int(reader["y"],16), ec.SECP256R1()).public_key()
+    sender = ec.generate_private_key(ec.SECP256R1())
+    salt, iv = os.urandom(32), os.urandom(12)
+    shared = sender.exchange(ec.ECDH(), recipient)
+    key = HKDF(algorithm=hashes.SHA256(), length=32, salt=salt, info=b"sfcc-listings-v1").derive(shared)
+    content = json.dumps({"jobs": jobs, "checked": TODAY}, ensure_ascii=False).encode()
+    box = AESGCM(key).encrypt(iv, content, b"sfcc-listings-v1")
+    point = sender.public_key().public_bytes(serialization.Encoding.X962,serialization.PublicFormat.UncompressedPoint)
+    write_json(directory / "board.json", dict(reader=reader, sender=encode(point), salt=encode(salt),iv=encode(iv),box=encode(box)))
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--offline", action="store_true")
-    args = parser.parse_args()
+    offline = parser.parse_args().offline
     curated = load_json(DATA / "curated.json")
-    if not isinstance(curated, list) or not curated:
-        raise ValueError("Missing curated listings")
-    if len({key(j["url"]) for j in curated}) != len(curated):
-        raise ValueError("Duplicate curated listing")
-    for job in curated:
-        safe_link(job["url"])
-        if job["status"] not in STATUSES:
-            raise ValueError("Unknown listing status")
-    if args.offline:
-        state, health = load_json(DATA / "feeds.json", {}), {}
+    for row in curated:
+        link = urlsplit(row["url"])
+        if link.scheme != "https" or not link.hostname:
+            raise ValueError("Invalid listing URL")
+    if offline:
+        state, health = load_json(DATA / "feeds.json", {}), load_json(DATA / "health.json", {})
     else:
         state, health = refresh(curated)
-        from feeds import write_json
         write_json(DATA / "health.json", health)
     jobs = merge(curated, state, health)
-    publish(jobs, health)
-    print(f"Built {len(jobs)} unique listings on {TODAY}")
-    if health and all(s == "Unavailable" for s in health.values()):
-        print("::warning::All live feeds were unavailable. The site identifies the failed checks.")
+    publish(Path("public"), jobs, load_json(Path("site/reader.json")))
+    digest = hashlib.sha256(json.dumps(jobs,sort_keys=True).encode()).hexdigest()
+    (DATA / "board.sha256").write_text(digest + "\n")
+    print(f"Published {len(jobs)} Karnataka-eligible listings, {sum(r['status'] in ('Employer listing','Portal listing') for r in jobs)} open")
 
 if __name__ == "__main__":
     main()

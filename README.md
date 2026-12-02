@@ -1,7 +1,7 @@
-# SFCC India job board
+# SFCC jobs
 
-[Open the job board](https://saad2201.github.io/Jobboard/)
+[Open SFCC jobs](https://saad2201.github.io/Jobboard/)
 
-A public directory of Salesforce B2C Commerce developer vacancies in India. The board links directly to the original listings and separates verified openings from leads that need checking. Public employer and vacancy details belong here. Keep résumés, applications, contact information and interview notes private.
+The board shows one Karnataka-based or fully India-remote job at a time. It includes application links, an applied toggle and private notes. GitHub Actions refreshes public employer feeds every 15 minutes. The public research ledger contains employer information only.
 
-GitHub Actions checks the configured employer feeds every 15 minutes and republishes changes. Broader research can be added to `data/curated.json`. In Settings → Pages, select **GitHub Actions** as the publishing source. Use the Actions tab to check individual sources or run the refresh manually.
+The browser unlocks the published listings using a password-derived private key. GitHub builds the encrypted listings with the matching public key. Personal tracker edits are encrypted before saving on the device. Use **Phone & laptop** to merge an encrypted backup or transfer link on a second device. Share a fresh copy after further edits. The build checks the lock, location filter, navigation, persistence and device transfer using temporary test credentials.
