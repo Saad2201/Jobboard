@@ -83,8 +83,11 @@
     "url": "https://cutshort.io/job/SFCC-Developer-Hyderabad-Delhi-Gurugram-Noida-Ghaziabad-Faridabad-Pune-GSPANN-Technologies-CxJQjCB7",
     "status": "Unverified",
     "firstSeen": "2026-12-01",
-    "location": "",
-    "rank": 2
+    "location": "Hyderabad, Delhi NCR and Pune",
+    "rank": 4,
+    "posted": "2024-01-10",
+    "note": "Cutshort lists only offices outside Karnataka and no fully remote option. The portal listing dates from January 2024.",
+    "checked": "2026-12-03"
   },
   {
     "company": "Chalhoub Group",
@@ -205,8 +208,8 @@
     "firstSeen": "2026-12-01",
     "location": "",
     "rank": 4,
-    "note": "A July 2025 posting. Confirm India eligibility and that hiring is still active before applying.",
-    "checked": "2026-12-02",
+    "note": "Cutshort lists remote only, 2.5–7 years and ₹2–12 LPA. The July 2025 posting does not establish current hiring or eligibility to work anywhere in India.",
+    "checked": "2026-12-03",
     "posted": "2025-07-04"
   },
   {
@@ -360,12 +363,12 @@
   {
     "company": "Experis IT",
     "title": "Salesforce Commerce Cloud Developer",
-    "url": "https://www.hirist.com/j/salesforce-commerce-cloud-developer-1681920",
-    "status": "Unverified",
+    "url": "https://www.hirist.com/j/salesforce-commerce-cloud-developer-1681920?jobPos=7",
+    "status": "Portal listing",
     "firstSeen": "2026-12-02",
     "location": "Bengaluru",
-    "rank": 4,
-    "note": "Previously listed for Bengaluru, 3–5 years, SFRA and JavaScript. Hirist’s original listing and application route could not be reverified; closure is unconfirmed.",
+    "rank": 1,
+    "note": "Hirist 1681920 lists Bengaluru, 3–5 years overall, 3+ in development and 2+ hands-on SFCC. Requires experience on a live storefront. SFRA, ISML, JavaScript, jQuery, OCAPI and Business Manager. Developer certification preferred. Confirm client before duplicate agency submission.",
     "checked": "2026-12-03",
     "posted": "2026-11-03"
   },
