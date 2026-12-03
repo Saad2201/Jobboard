@@ -320,7 +320,8 @@
     "location": "",
     "rank": 4,
     "checked": "2026-12-03",
-    "note": "Employer metadata pairs Bangalore with Tamil Nadu and leaves the work arrangement unspecified. Jobgether advertises the matching role as remote India, but Karnataka eligibility is unconfirmed. Treat both as one lead."
+    "note": "Royal Cyber requisition 9862 lists Bangalore with Tamil Nadu and gives no work arrangement. Jobgether advertises a closely matching remote India role requiring 5–8 years of frontend development, React and PWA Kit. Its end client and live application form could not be confirmed. Treat as a possible duplicate.",
+    "sourceUrl": "https://jobs.lever.co/jobgether/6817aaf9-7dba-4167-92fa-b7586a1098d3"
   },
   {
     "company": "Royal Cyber",
@@ -331,7 +332,8 @@
     "location": "",
     "rank": 4,
     "checked": "2026-12-03",
-    "note": "Employer ATS pairs Bangalore with Tamil Nadu and leaves the work arrangement unspecified. Live page could not be read to resolve Karnataka eligibility."
+    "note": "Royal Cyber requisition 9861 lists Bangalore with Tamil Nadu and gives no work arrangement. Jobgether has a live remote India backend application for an unnamed partner with closely matching duties. Confirm the client, requisition and work location before a second submission.",
+    "sourceUrl": "https://jobs.lever.co/jobgether/13529359-f2e5-40dd-9466-34c87758cd35/apply"
   },
   {
     "company": "HCLTech",
