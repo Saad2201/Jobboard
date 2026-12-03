@@ -320,12 +320,14 @@
   },
   {
     "company": "Royal Cyber",
-    "title": "SFCC opening · 7886064",
+    "title": "SFCC Backend Developer, requisition 9861",
     "url": "https://royalcyber.zohorecruit.com/recruit/PortalDetail.na?digest=msty8U2MVqVsLT0cOeyvOeSrIaKU9VMYnW.hFP5gWOA-&embedsource=CareerSite&iframe=true&jobid=287542000047886064&widgetid=287542000000067217",
     "status": "Unverified",
     "firstSeen": "2026-12-01",
     "location": "",
-    "rank": 4
+    "rank": 4,
+    "checked": "2026-12-03",
+    "note": "Employer ATS pairs Bangalore with Tamil Nadu and leaves the work arrangement unspecified. Live page could not be read to resolve Karnataka eligibility."
   },
   {
     "company": "HCLTech",
@@ -393,5 +395,17 @@
     "rank": 3,
     "note": "Workday requisition R1129818. The English application route could not be confirmed.",
     "checked": "2026-12-02"
+  },
+  {
+    "company": "Brillio",
+    "title": "Salesforce Commerce Cloud Developer",
+    "url": "https://www.hirist.com/j/brillio-technologies-salesforce-commerce-cloud-developer-1685296?jobPos=1",
+    "location": "Bengaluru, Karnataka",
+    "status": "Portal listing",
+    "rank": 2,
+    "firstSeen": "2026-12-03",
+    "checked": "2026-12-03",
+    "posted": "2026-11-21",
+    "note": "Hirist 1685296. Recruiter lists Bengaluru. Requires 3–9 years overall, including 3+ years building SFCC storefront and backend applications, plus Amplience CMS integration. SFRA, jQuery, OCAPI and SCAPI. Likely duplicate of Brillio LinkedIn 4491497266."
   }
 ]
