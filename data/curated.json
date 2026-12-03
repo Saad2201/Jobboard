@@ -40,7 +40,9 @@
     "status": "Unverified",
     "firstSeen": "2026-12-01",
     "location": "",
-    "rank": 2
+    "rank": 2,
+    "checked": "2026-12-03",
+    "note": "The original LinkedIn opening and its application route could not be reverified. Multiple similar recruiter postings may refer to the same client."
   },
   {
     "company": "KogniVera",
@@ -73,7 +75,7 @@
     "location": "Bengaluru",
     "rank": 1,
     "note": "2–5 years of hands-on SFCC. Includes SFRA storefront development.",
-    "checked": "2026-12-02"
+    "checked": "2026-12-03"
   },
   {
     "company": "GSPANN Technologies",
@@ -93,7 +95,7 @@
     "location": "Bengaluru",
     "rank": 0,
     "note": "3+ years in enterprise ecommerce. SFRA, ISML, jQuery and Business Manager. SFCC Developer certification and pod migration experience required. Creencia’s Bellandur ad closely matches this requisition; confirm the end client before a second submission. Its salary and shift are agency terms only.",
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "relatedUrl": "https://in.indeed.com/viewjob?jk=db0853c0849b2930"
   },
   {
@@ -213,10 +215,10 @@
     "url": "https://builtin.com/job/salesforce-b2c-commerce-developer-ocapi-scapi/12541518",
     "status": "Unverified",
     "firstSeen": "2026-12-01",
-    "location": "",
+    "location": "Bengaluru · In-office",
     "rank": 4,
-    "note": "4–7 years in SFCC. Compare the client and requisition with KogniVera’s Bengaluru posting.",
-    "checked": "2026-12-02"
+    "note": "Built In confirms Bengaluru, 4–7 years of SFCC and 3–4 years each of OCAPI and SCAPI. Active application route unconfirmed; the Jobaaj copy listed a 30 November deadline. Compare with the other KogniVera role before applying.",
+    "checked": "2026-12-03"
   },
   {
     "company": "Runmap Infotech",
@@ -258,7 +260,7 @@
     "location": "Bengaluru",
     "rank": 4,
     "note": "5+ years in ecommerce engineering. Requires an SFCC Architect certification, full-stack experience and mentoring.",
-    "checked": "2026-12-02"
+    "checked": "2026-12-03"
   },
   {
     "company": "Uplers",
@@ -300,12 +302,14 @@
   },
   {
     "company": "Royal Cyber",
-    "title": "SFCC opening · 7879046",
+    "title": "SFCC FE Developer (PWA Kit / React), requisition 9862",
     "url": "https://royalcyber.zohorecruit.com/recruit/PortalDetail.na?digest=msty8U2MVqVsLT0cOeyvOeSrIaKU9VMYnW.hFP5gWOA-&embedsource=CareerSite&iframe=true&jobid=287542000047879046&widgetid=287542000000067217",
     "status": "Unverified",
     "firstSeen": "2026-12-01",
     "location": "",
-    "rank": 4
+    "rank": 4,
+    "checked": "2026-12-03",
+    "note": "Employer metadata pairs Bangalore with Tamil Nadu and leaves the work arrangement unspecified. Jobgether advertises the matching role as remote India, but Karnataka eligibility is unconfirmed. Treat both as one lead."
   },
   {
     "company": "Royal Cyber",
@@ -345,18 +349,18 @@
     "location": "Pune",
     "rank": 1,
     "note": "SFRA storefront UI, jQuery and Page Designer. Also asks for React. Dautom is recruiting for an unnamed client.",
-    "checked": "2026-12-02"
+    "checked": "2026-12-03"
   },
   {
     "company": "Experis IT",
     "title": "Salesforce Commerce Cloud Developer",
     "url": "https://www.hirist.com/j/salesforce-commerce-cloud-developer-1681920",
-    "status": "Portal listing",
+    "status": "Unverified",
     "firstSeen": "2026-12-02",
     "location": "Bengaluru",
-    "rank": 2,
-    "note": "3–5 years. Agency listing for an SFRA and JavaScript role. Confirm the end client before a second submission.",
-    "checked": "2026-12-02",
+    "rank": 4,
+    "note": "Previously listed for Bengaluru, 3–5 years, SFRA and JavaScript. Hirist’s original listing and application route could not be reverified; closure is unconfirmed.",
+    "checked": "2026-12-03",
     "posted": "2026-11-03"
   },
   {
