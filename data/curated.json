@@ -143,7 +143,7 @@
     "location": "Bengaluru",
     "rank": 2,
     "note": "Requires 3–6 years of frontend ecommerce development, including 2+ years hands-on SFCC. PWA Kit, React, Next.js, TypeScript, Managed Runtime and SFCC CI/CD are part of the role. Includes Core Web Vitals. LinkedIn shows a sign-in application route.",
-    "checked": "2026-12-03"
+    "checked": "2026-12-04"
   },
   {
     "company": "DEPT®",
@@ -165,7 +165,7 @@
     "location": "Bengaluru",
     "rank": 2,
     "note": "Req 858168. Requires 3–5 years of SFCC and 5+ years of ecommerce development. SFRA, ISML, OCAPI/SCAPI, TypeScript and React or similar. Lists US Central hours and 3:30 pm–1:30 am IST; confirm exact shift. Indeed offers a company-site link; employer form unconfirmed.",
-    "checked": "2026-12-03"
+    "checked": "2026-12-04"
   },
   {
     "company": "Charles & Keith Group",
@@ -187,7 +187,7 @@
     "location": "Bengaluru and other India offices",
     "rank": 3,
     "note": "Requires 5+ years developing and supporting SFCC B2C. Production incident resolution, hotfixes, release support, ISML, JavaScript and OCAPI or SCAPI. Developer certification preferred. Bengaluru is an office option.",
-    "checked": "2026-12-03"
+    "checked": "2026-12-04"
   },
   {
     "company": "TekBon Software Solutions",
@@ -377,7 +377,7 @@
     "location": "Bengaluru",
     "rank": 1,
     "note": "Hirist 1681920 lists Bengaluru, 3–5 years overall, 3+ in development and 2+ hands-on SFCC. Requires experience on a live storefront. SFRA, ISML, JavaScript, jQuery, OCAPI and Business Manager. Developer certification preferred. Confirm client before duplicate agency submission.",
-    "checked": "2026-12-03",
+    "checked": "2026-12-04",
     "posted": "2026-11-03"
   },
   {
@@ -410,9 +410,9 @@
     "status": "Portal listing",
     "rank": 2,
     "firstSeen": "2026-12-03",
-    "checked": "2026-12-03",
+    "checked": "2026-12-04",
     "posted": "2026-11-21",
-    "note": "Hirist 1685296. Recruiter lists Bengaluru. Requires 3–9 years overall, including 3+ years building SFCC storefront and backend applications, plus Amplience CMS integration. SFRA, jQuery, OCAPI and SCAPI. Likely duplicate of Brillio LinkedIn 4491497266."
+    "note": "Hirist 1685296. Recruiter lists Bengaluru. Requires 3–9 years overall, including 3+ years building SFCC storefront and backend applications, plus Amplience CMS integration. SFRA, jQuery, OCAPI and SCAPI. Likely duplicate of Brillio LinkedIn 4491497266. B2C Commerce Developer certification and Amplience certification or training are desired."
   },
   {
     "company": "Sabthik",
@@ -436,7 +436,7 @@
     "note": "Kit Job provides a CV upload form for this Bengaluru role. Requires ecommerce and Demandware experience, Java, JavaScript and SOAP/REST. HTML5 and DOM knowledge are relevant. No numeric experience minimum or pay range stated.",
     "sourceUrl": "https://in.indeed.com/viewjob?jk=89efccaa7c08f813",
     "firstSeen": "2026-12-03",
-    "checked": "2026-12-03"
+    "checked": "2026-12-04"
   },
   {
     "company": "Patch Infotech",
@@ -449,7 +449,7 @@
     "note": "Hirist 1669929 offers Bengaluru or Pune. Lists 3–10 years overall, 3+ years hands-on SFCC, SFRA storefronts, ISML, OCAPI/SCAPI and backend CI/CD. Salesforce B2C Commerce Developer certification required. Portal Apply button available.",
     "sourceUrl": "https://www.hirist.com/sfcc-jobs-in-bangalore",
     "firstSeen": "2026-12-03",
-    "checked": "2026-12-03"
+    "checked": "2026-12-04"
   },
   {
     "company": "WillWare Technologies",
@@ -508,5 +508,16 @@
     "checked": "2026-12-04",
     "posted": "2026-12-03",
     "note": "LinkedIn 4497840571. Full-time technical lead with Bengaluru or Hyderabad hybrid. Requires hands-on PWA Kit, headless storefronts, server-side rendering, hydration, Core Web Vitals and CI/CD. Includes guiding a migration and reviewing code. No minimum years, pay band or joining deadline stated. Staffing agency; confirm end client before duplicate submission."
+  },
+  {
+    "company": "Qloron",
+    "title": "Salesforce Commerce Cloud Sr API Developer",
+    "url": "https://jeevikaindia.com/jobs.php?job=JEV2609A7F0DA9BCB",
+    "location": "Bengaluru, Karnataka · Remote",
+    "status": "Portal listing",
+    "rank": 2,
+    "firstSeen": "2026-12-04",
+    "checked": "2026-12-04",
+    "note": "Jeevika lists Bengaluru, remote, 4–8 years and full-time. OCAPI, SCAPI, REST and backend-for-frontend services for headless storefronts. Apply via a Jeevika profile. Different responsibilities from Qloron’s frontend/DevOps opening. Similar agency ads exist; confirm the client and requisition before a second submission."
   }
 ]
