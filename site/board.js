@@ -79,7 +79,8 @@ function createCard(job) {
   parts.dates.textContent = 'Posted ' + (job.posted || 'date unavailable') +
     ' · First seen ' + (job.firstSeen || 'unknown') + ' · Checked ' + (job.checked || 'pending');
   if (job.url.startsWith('https://')) parts.apply.href = job.url;
-  parts.apply.textContent = openStatus(job.status) ? 'Open application ↗' : 'Check source ↗';
+  element.dataset.status = job.status;
+  parts.apply.textContent = openStatus(job.status) ? 'Open application' : 'Check source';
   parts.applied.onchange = () => change(job, 'applied', parts.applied.checked);
   parts.saved.onclick = () => change(job, 'saved', !session.records[job.url]?.saved?.value);
   parts.notes.oninput = () => change(job, 'note', parts.notes.value);

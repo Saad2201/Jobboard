@@ -1,18 +1,89 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101915"><meta name="referrer" content="no-referrer"><title>SFCC jobs</title><link rel="stylesheet" href="./style.css"><script src="./cloud.js" defer></script><script src="./board.js" defer></script></head>
-<body><header><div class="brand"><b aria-hidden="true">↗</b> SFCC jobs</div><button id="lock" hidden>Lock board</button></header>
-<main><section id="gate"><span class="symbol" aria-hidden="true">↗</span><h1>SFCC jobs</h1><p>Your private job board</p><form id="login"><label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password" required><button class="primary" id="unlock">Unlock board →</button><p role="status" id="message"></p></form><noscript>Enable JavaScript to unlock your board.</noscript></section>
-<section id="app" hidden><h1>SFCC jobs</h1><p>Karnataka &amp; fully remote</p><div class="controls"><label>View<select id="view"><option value="open">Open jobs</option><option value="todo">Not applied</option><option value="applied">Applied</option><option value="notes">With notes</option><option value="saved">Saved jobs</option><option value="other">Closed or unverified</option></select></label><label>Search<input type="search" id="search" placeholder="Role, employer or skill"></label></div>
-<div class="list-meta"><span id="position" aria-live="polite"></span><a href="#device-settings" id="sync-link">Device sync</a></div>
-<div class="tracker-status"><span id="feedback" role="status"></span><span id="cloud-status" role="status"></span></div>
-<div id="cards" class="job-list"></div>
-<template id="job-template"><article class="job-card">
-  <div class="top"><strong data-part="company"></strong><span data-part="status"></span></div>
-  <h2 data-part="title"></h2><div class="place" data-part="location"></div><p data-part="note"></p><small data-part="dates"></small>
-  <div class="actions"><a data-part="apply" class="primary" target="_blank" rel="noopener noreferrer">Open application ↗</a><label class="check"><input type="checkbox" data-part="applied"> Applied</label><button data-part="saved" aria-pressed="false">Save</button></div>
-  <label class="note-label">My notes<textarea data-part="notes" rows="2" maxlength="8000" placeholder="Add a follow-up or reminder…"></textarea></label>
-</article></template>
-<p id="empty" hidden>No matching jobs. Try another view or search.</p>
-<details id="device-settings"><summary>Phone &amp; laptop</summary>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1425">
+  <meta name="referrer" content="no-referrer">
+  <title>SFCC jobs</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./cloud.js" defer></script>
+  <script src="./board.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="header-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>SFCC jobs</div>
+      <button id="lock" hidden>Lock board</button>
+    </div>
+  </header>
+  <main>
+    <section id="gate" aria-labelledby="gate-title">
+      <div class="gate-content">
+        <h1 id="gate-title">SFCC jobs</h1>
+        <p>Enter your password to open your private job board.</p>
+        <form id="login">
+          <label for="pass">Password</label>
+          <input id="pass" type="password" autocomplete="current-password" required>
+          <button class="primary" id="unlock">Unlock board</button>
+          <p role="status" id="message"></p>
+        </form>
+        <noscript>Enable JavaScript to unlock your board.</noscript>
+      </div>
+      <div class="gate-art" aria-hidden="true">
+        <div class="paper-stack">
+          <div class="paper paper-back"></div>
+          <div class="paper paper-middle"></div>
+          <div class="paper paper-front">
+            <div class="paper-heading"><span class="paper-icon"></span><i></i></div>
+            <div class="paper-lines"><i></i><i></i></div>
+            <div class="paper-footer"><i></i><span class="paper-check"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="app" hidden aria-labelledby="board-title">
+      <div class="board-heading">
+        <div>
+          <h1 id="board-title">SFCC jobs</h1>
+          <p>Karnataka openings and fully remote roles across India</p>
+        </div>
+        <a href="#device-settings" id="sync-link">Device sync</a>
+      </div>
+      <div class="controls">
+        <label>View<select id="view">
+          <option value="open">Open jobs</option><option value="todo">Not applied</option>
+          <option value="applied">Applied</option><option value="notes">With notes</option>
+          <option value="saved">Saved jobs</option><option value="other">Closed or unverified</option>
+        </select></label>
+        <label>Search<input type="search" id="search" placeholder="Role, employer or skill"></label>
+      </div>
+      <div class="list-meta">
+        <span id="position" aria-live="polite"></span>
+        <div class="tracker-status"><span id="feedback" role="status"></span><span id="cloud-status" role="status"></span></div>
+      </div>
+      <div id="cards" class="job-list"></div>
+      <template id="job-template">
+        <article class="job-card">
+          <div class="card-body">
+            <div class="top"><strong data-part="company"></strong><span class="status" data-part="status"></span></div>
+            <h2 data-part="title"></h2>
+            <div class="place" data-part="location"></div>
+            <p data-part="note"></p>
+            <small data-part="dates"></small>
+          </div>
+          <div class="card-tools">
+            <div class="actions">
+              <a data-part="apply" class="primary" target="_blank" rel="noopener noreferrer">Open application</a>
+              <label class="check"><input type="checkbox" data-part="applied">Applied</label>
+              <button data-part="saved" aria-pressed="false">Save</button>
+            </div>
+            <label class="note-label">My notes<textarea data-part="notes" rows="2" maxlength="8000" placeholder="Add a follow-up or reminder…"></textarea></label>
+          </div>
+        </article>
+      </template>
+      <p id="empty" hidden>No matching jobs. Try another view or search.</p>
+      <details id="device-settings"><summary>Phone &amp; laptop</summary>
 <p id="sync-help">Use the same Supabase project on both devices to sync notes, saved jobs and applied marks.</p>
 <form id="sync-settings"><label>Project URL<input id="project-url" type="url" placeholder="https://your-project.supabase.co" required autocomplete="off" spellcheck="false"></label>
 <label>Publishable key<input id="project-key" required autocomplete="off" spellcheck="false"></label>
@@ -21,4 +92,7 @@
 <p id="setup-hint">For a new project, enter its URL and publishable key, copy the setup SQL and run it once in the project’s SQL Editor. Then connect sync.</p>
 <div class="actions"><button id="retry" hidden>Sync now</button></div>
 <h3>Encrypted backup</h3><p>Transfer a copy manually or keep a backup file.</p><div class="actions"><button id="share">Share tracker link</button><button id="export">Export backup</button><button id="import">Import backup</button><input type="file" id="file" accept="application/json,.json" hidden></div><p id="transfer" role="status"></p></details>
-</section></main></body></html>
+    </section>
+  </main>
+</body>
+</html>
