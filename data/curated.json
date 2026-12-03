@@ -496,5 +496,17 @@
     "sourceUrl": "https://in.indeed.com/viewjob?jk=650c04bfb8cb16ab",
     "firstSeen": "2026-12-03",
     "checked": "2026-12-03"
+  },
+  {
+    "company": "Diligente Technologies",
+    "title": "Lead Salesforce Commerce Cloud (SFCC)",
+    "url": "https://in.linkedin.com/jobs/view/lead-salesforce-commerce-cloud-sfcc-at-diligente-technologies-4497840571",
+    "location": "Bengaluru, Karnataka · Hybrid",
+    "status": "Portal listing",
+    "rank": 3,
+    "firstSeen": "2026-12-03",
+    "checked": "2026-12-03",
+    "posted": "2026-12-03",
+    "note": "LinkedIn 4497840571. Full-time technical lead with Bengaluru or Hyderabad hybrid. Requires hands-on PWA Kit, headless storefronts, server-side rendering, hydration, Core Web Vitals and CI/CD. Includes guiding a migration and reviewing code. No minimum years, pay band or joining deadline stated. Staffing agency; confirm end client before duplicate submission."
   }
 ]
