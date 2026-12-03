@@ -127,6 +127,7 @@ select {
 .card-body, .card-tools { padding: clamp(1.1rem, 3vw, 1.65rem); }
 .top { margin-bottom: .6rem; gap: .4rem .9rem; }
 .top strong { color: var(--accent); font-size: .98rem; font-weight: 650; }
+.new-badge { padding: .18rem .65rem; border: 1px solid #4974ac; border-radius: 2rem; color: #c7e1ff; background: #19365b; font-size: .82rem; font-weight: 650; }
 .status { color: #d1dff3; background: #243650; border: 1px solid #405673; border-radius: 2rem; padding: .18rem .65rem; font-size: .82rem; font-weight: 600; }
 [data-status="Employer listing"] .status { color: #a1e4d8; background: #183939; border-color: #365b59; }
 [data-status="Unverified"] .status { color: #f3d69c; background: #393124; border-color: #625236; }

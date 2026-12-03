@@ -18,7 +18,7 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from build import publish
-from feeds import eligible
+from feeds import TODAY, eligible
 from check_cloud import postgres_tracker
 
 def elt(browser, element):
@@ -68,7 +68,8 @@ def check_deployed_sync_settings():
 check_deployed_sync_settings()
 
 def card(driver, index, part):
-    return driver.find_elements(By.CSS_SELECTOR, "article.job-card")[index].find_element(By.CSS_SELECTOR, f'[data-part="{part}"]')
+    link = driver.find_element(By.CSS_SELECTOR, f'article.job-card a[href="https://example.org/job/{index}"]')
+    return link.find_element(By.XPATH, 'ancestor::article').find_element(By.CSS_SELECTOR, f'[data-part="{part}"]')
 
 def test_device(url):
     driver = browser()
@@ -123,6 +124,8 @@ with tempfile.TemporaryDirectory() as tmp, postgres_tracker(Path(tmp)) as (sql, 
     sql("update sfcc_jobboard_private.tracker set version=0, box=null")
     jobs = [dict(url=f"https://example.org/job/{n}",company="Test employer",title=f"Test SFCC role {n}",
                  location="Bengaluru",status="Employer listing") for n in range(2)]
+    jobs[0]["firstSeen"] = TODAY
+    jobs[1]["firstSeen"] = "2020-01-01"
     publish(root,jobs,reader)
     # The disposable browser test must never contact the deployment project.
     (root/"sync-config.json").write_text("{}")
@@ -155,6 +158,8 @@ with tempfile.TemporaryDirectory() as tmp, postgres_tracker(Path(tmp)) as (sql, 
         elt(a,"pass").clear()
         login(a,password)
         assert elt(a,"position").text=="2 jobs"
+        assert card(a,0,"recent").is_displayed() and not card(a,1,"recent").is_displayed()
+        assert a.execute_script("return newlyAdded('2026-11-30','2026-12-01') && !newlyAdded('2026-11-29','2026-12-01')")
         for width in (390,1280):
             a.set_window_size(width,844)
             first, second = [node.rect for node in a.find_elements(By.CSS_SELECTOR,"article.job-card")]
@@ -167,6 +172,8 @@ with tempfile.TemporaryDirectory() as tmp, postgres_tracker(Path(tmp)) as (sql, 
         wait(a,lambda d:elt(d,"gate").is_displayed())
         login(a,password)
         assert card(a,1,"notes").get_attribute("value")=="Private follow-up" and card(a,0,"applied").is_selected()
+        titles = a.find_elements(By.CSS_SELECTOR, 'article.job-card [data-part="title"]')
+        assert [t.text for t in titles] == ["Test SFCC role 1", "Test SFCC role 0"]
         data=a.execute_script("return localStorage.getItem(dataKey)")
         assert "Private follow-up" not in data
         token=base64.urlsafe_b64encode(data.encode()).decode().rstrip("=")

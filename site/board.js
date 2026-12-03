@@ -71,6 +71,14 @@ function persist(s) {
 
 const openStatus = status => ['Employer listing','Portal listing'].includes(status);
 const cards = new Map();
+const appliedOrderBeforeEdit = new Map();
+const indiaDate = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'
+});
+function newlyAdded(firstSeen, today) {
+  const ageDays = (Date.parse(today) - Date.parse(firstSeen)) / 86400000;
+  return ageDays === 0 || ageDays === 1;
+}
 
 function createCard(job) {
   const element = $('job-template').content.firstElementChild.cloneNode(true);
@@ -90,6 +98,8 @@ function createCard(job) {
 
 function draw() {
   const s = session, mode = $('view').value, q = $('search').value.trim().toLowerCase();
+  const today = indiaDate.format(new Date());
+  const appliedGroup = job => Number(appliedOrderBeforeEdit.get(job.url) ?? !!s.records[job.url]?.applied?.value);
   const all = new Map(s.jobs.map(job => [job.url, job]));
   if (['applied','notes','saved'].includes(mode)) {
     for (const {job} of Object.values(s.records)) {
@@ -102,6 +112,7 @@ function draw() {
       notes:!!record?.note?.value, saved:!!record?.saved?.value, other:!open};
     return visible[mode] && [job.title,job.company,job.location,job.note].join(' ').toLowerCase().includes(q);
   });
+  matches.sort((a, b) => appliedGroup(a) - appliedGroup(b));
   const urls = new Set(matches.map(job => job.url));
   for (const [url, card] of cards) {
     if (!urls.has(url)) { card.element.remove(); cards.delete(url); }
@@ -112,6 +123,7 @@ function draw() {
     if (!card) { card = createCard(job); cards.set(job.url, card); }
     if (container.children[index] !== card.element) container.insertBefore(card.element, container.children[index] || null);
     const record = s.records[job.url], parts = card.parts;
+    parts.recent.hidden = !openStatus(job.status) || !newlyAdded(job.firstSeen, today);
     parts.applied.checked = !!record?.applied?.value;
     parts.saved.textContent = record?.saved?.value ? 'Saved' : 'Save';
     parts.saved.setAttribute('aria-pressed', String(!!record?.saved?.value));
@@ -123,6 +135,10 @@ function draw() {
 
 function change(job, field, value) {
   const s = session, record = s.records[job.url] ??= {job};
+  // Keep the card in place while the user finishes saving it or writing notes.
+  if (field === 'applied' && !appliedOrderBeforeEdit.has(job.url)) {
+    appliedOrderBeforeEdit.set(job.url, !!record.applied?.value);
+  }
   s.clock = Math.max(Date.now(), s.clock + 1);
   record[field] = {time:s.clock, actor, value};
   $('feedback').textContent = 'Saving on this device…';
