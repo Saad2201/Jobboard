@@ -227,7 +227,9 @@
     "status": "Unverified",
     "firstSeen": "2026-12-01",
     "location": "",
-    "rank": 3
+    "rank": 3,
+    "note": "The original Hirist SFCC listing is inaccessible. Separate remote Salesforce CRM postings do not establish this role’s location or application route.",
+    "checked": "2026-12-03"
   },
   {
     "company": "VML / WPP Enterprise Solutions",
@@ -275,10 +277,12 @@
     "company": "Ranosys",
     "title": "SFCC Developer",
     "url": "https://www.ranosys.com/sg/about-us/career/current-openings/sfcc-developer-job/",
-    "status": "Unverified",
+    "status": "Employer listing",
     "firstSeen": "2026-12-01",
-    "location": "",
-    "rank": 4
+    "location": "Jaipur",
+    "rank": 4,
+    "note": "Official SFCC role is in Jaipur, 1–3 years. No Karnataka office or India-wide remote option stated.",
+    "checked": "2026-12-03"
   },
   {
     "company": "Valtech",
@@ -337,8 +341,10 @@
     "url": "https://in.linkedin.com/jobs/view/salesforce-commerce-cloud-sfcc-developer-%E2%80%93-india-at-snowrelic-inc-4483730957",
     "status": "Unverified",
     "firstSeen": "2026-12-01",
-    "location": "",
-    "rank": 4
+    "location": "India · Remote",
+    "rank": 4,
+    "note": "Remote across India. Requires 5–10 years overall including 3+ in SFCC, React and TypeScript; US Central hours and rotating weekend on-call. Initial one-year contract. Apply button visible but the stated 15 November 2026 start has passed; confirm hiring is still open.",
+    "checked": "2026-12-03"
   },
   {
     "company": "Dautom",
