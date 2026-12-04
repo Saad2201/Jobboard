@@ -142,7 +142,7 @@
     "firstSeen": "2026-12-01",
     "location": "Bengaluru, Karnataka · In-office",
     "rank": 2,
-    "note": "Requires 3–6 years of frontend ecommerce development, including 2+ years hands-on SFCC. PWA Kit, React, Next.js, TypeScript, Managed Runtime and SFCC CI/CD are part of the role. Includes Core Web Vitals. LinkedIn shows a sign-in application route.",
+    "note": "Requires 3–6 years of frontend ecommerce development, including 2+ years hands-on SFCC. PWA Kit, React, Next.js, TypeScript, Managed Runtime and SFCC CI/CD are part of the role. Includes Core Web Vitals. LinkedIn shows a sign-in application route. Career Bloom's Shine posting 20036608 closely matches this role. Confirm the end client before applying through both.",
     "checked": "2026-12-04",
     "sourceUrl": "https://builtinbengaluru.in/job/salesforce-commerce-cloud-devops-frontend-engineer/12761902"
   },
@@ -534,5 +534,28 @@
     "posted": "2026-12-02",
     "sourceUrl": "https://www.asaitech.in/jobs/6817aaf9-7dba-4167-92fa-b7586a1098d3/sfcc-fe-developer",
     "note": "Live India-remote Lever application for an unnamed partner. Requires 5–8 years of frontend development, React, PWA Kit, SCAPI and OCAPI. ASAI reports the posting date. Possible duplicate of Royal Cyber 9862; confirm the client before applying twice."
+  },
+  {
+    "company": "NR Consulting",
+    "title": "SFCC Developer",
+    "url": "https://www.drjobpro.com/india/jobs/sfcc-developer-bengaluru-nr-consulting-MVLT9JSA08K26OK",
+    "location": "Bengaluru, Karnataka",
+    "status": "Portal listing",
+    "rank": 2,
+    "firstSeen": "2026-12-04",
+    "checked": "2026-12-04",
+    "posted": "2026-10-24",
+    "note": "Bengaluru posting lists 4 years overall and 2 years in B2C Commerce. SFRA, ISML, Business Manager, OCAPI and live storefront delivery. Dr. Job offers a job-specific sign-in or registration route. Requirements closely match Innova ESI’s Bengaluru role. Confirm the end client before a second submission."
+  },
+  {
+    "company": "Career Bloom",
+    "title": "SFCC Backend Developer (DevOps Focus)",
+    "url": "https://www.shine.com/jobs/sfcc-backend-developer-devops-focus-bengaluru-india/career-bloom/20034794",
+    "location": "Bengaluru, Karnataka · Onsite",
+    "status": "Portal listing",
+    "rank": 2,
+    "firstSeen": "2026-12-04",
+    "checked": "2026-12-04",
+    "note": "The job description asks for 3–5 years, SFRA controllers, OCAPI/SCAPI, the Jobs and Service Frameworks, and CI/CD pipelines. B2C Commerce Developer certification is preferred. Shine 20018164 repeats the same opening. Count once."
   }
 ]
