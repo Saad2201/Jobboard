@@ -21,7 +21,7 @@ async function projectProof(session, url) {
 
 function aheadOfCloud(local, remote) {
   for (const [url, record] of Object.entries(local)) {
-    for (const field of ['applied','saved','note']) {
+    for (const field of trackerFields) {
       const a = record[field], b = remote[url]?.[field];
       if (a && (!b || a.time > b.time || (a.time === b.time && a.actor > b.actor))) return true;
     }
@@ -58,7 +58,7 @@ class TrackerCloud {
         this.configure(projectConfig(defaults.url, defaults.key));
         $('sync-settings').hidden = true;
         $('setup-hint').hidden = true;
-        $('sync-help').textContent = 'Your notes, saved jobs and applied marks sync automatically when you unlock this board.';
+        $('sync-help').textContent = 'Your notes, saved jobs, applied marks and N/A choices sync automatically when you unlock this board.';
       } else if (!this.config) {
         const cached = JSON.parse(localStorage.getItem(this.storageKey) || 'null');
         if (cached?.url) this.configure(projectConfig(cached.url, cached.key));

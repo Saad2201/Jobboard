@@ -55,6 +55,7 @@
           <option value="open">Open jobs</option><option value="todo">Not applied</option>
           <option value="applied">Applied</option><option value="notes">With notes</option>
           <option value="saved">Saved jobs</option><option value="other">Closed or unverified</option>
+          <option value="na">Not applicable (N/A)</option>
         </select></label>
         <label>Search<input type="search" id="search" placeholder="Role, employer or skill"></label>
       </div>
@@ -76,6 +77,7 @@
             <div class="actions">
               <a data-part="apply" class="primary" target="_blank" rel="noopener noreferrer">Open application</a>
               <label class="check"><input type="checkbox" data-part="applied">Applied</label>
+              <label class="check" data-part="na"><input type="checkbox" data-part="dismiss">N/A</label>
               <button data-part="saved" aria-pressed="false">Save</button>
             </div>
             <label class="note-label">My notes<textarea data-part="notes" rows="2" maxlength="8000" placeholder="Add a follow-up or reminder…"></textarea></label>
@@ -84,7 +86,7 @@
       </template>
       <p id="empty" hidden>No matching jobs. Try another view or search.</p>
       <details id="device-settings"><summary>Phone &amp; laptop</summary>
-<p id="sync-help">Use the same Supabase project on both devices to sync notes, saved jobs and applied marks.</p>
+<p id="sync-help">Use the same Supabase project on both devices to sync notes, saved jobs, applied marks and N/A choices.</p>
 <form id="sync-settings"><label>Project URL<input id="project-url" type="url" placeholder="https://your-project.supabase.co" required autocomplete="off" spellcheck="false"></label>
 <label>Publishable key<input id="project-key" required autocomplete="off" spellcheck="false"></label>
 <div class="actions"><button type="submit">Connect sync</button><button type="button" id="setup-sql">Copy setup SQL</button></div></form>

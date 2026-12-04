@@ -206,6 +206,36 @@ with tempfile.TemporaryDirectory() as tmp, postgres_tracker(Path(tmp)) as (sql, 
             if elt(b,"gate").is_displayed(): login(b,password)
             synced(b)
             assert "#" not in b.current_url and card(b,1,"saved").get_attribute("aria-pressed")=="true"
+            # Dismiss a bookmarked job without changing its bookmark, note or Applied mark.
+            card(b,1,"applied").click()
+            card(b,1,"dismiss").click()
+            assert card(b,1,"saved").text == "Save N/A"
+            card(b,1,"saved").click()
+            wait(b,lambda d:elt(d,"position").text=="1 job")
+            synced(b)
+            sync_now(a)
+            wait(a,lambda d:elt(d,"position").text=="1 job")
+            # The public feed drops the role, then republishes it under a tracking URL.
+            publish(root,[jobs[0]],reader)
+            (root/"sync-config.json").write_text(json.dumps({"url":project,"key":"sb_publishable_test"}))
+            b.refresh()
+            login(b,password)
+            synced(b)
+            b.execute_script("document.getElementById('view').value='na'; draw()")
+            assert card(b,1,"applied").is_selected()
+            assert card(b,1,"notes").get_attribute("value")=="Private follow-up"
+            publish(root,[jobs[0],dict(jobs[1],url=jobs[1]["url"]+"?utm_source=feed")],reader)
+            (root/"sync-config.json").write_text(json.dumps({"url":project,"key":"sb_publishable_test"}))
+            b.refresh()
+            login(b,password)
+            synced(b)
+            assert elt(b,"position").text=="1 job"
+            b.execute_script("document.getElementById('view').value='na'; draw()")
+            assert elt(b,"position").text=="1 job"
+            b.find_element(By.CSS_SELECTOR,'article [data-part="saved"]').click()
+            b.execute_script("document.getElementById('view').value='open'; draw()")
+            assert elt(b,"position").text=="2 jobs"
+            assert b.execute_script("const r=session.records['https://example.org/job/1']; return r.saved.value && r.applied.value && r.note.value==='Private follow-up'")
         finally: b.quit()
     finally:
         a.quit()
