@@ -320,8 +320,8 @@
     "location": "",
     "rank": 4,
     "checked": "2026-12-04",
-    "note": "Royal Cyber requisition 9862 lists Bangalore with Tamil Nadu and gives no work arrangement. Jobgether advertises a closely matching remote India role requiring 5–8 years of frontend development, React and PWA Kit. Its end client and live application form could not be confirmed. Treat as a possible duplicate.",
-    "sourceUrl": "https://jobs.lever.co/jobgether/6817aaf9-7dba-4167-92fa-b7586a1098d3"
+    "note": "Royal Cyber 9862 lists Bangalore with Tamil Nadu. Work location remains unresolved. Jobgether has a live India-remote frontend application with closely matching requirements. Confirm the client before a second submission.",
+    "sourceUrl": "https://jobs.lever.co/jobgether/6817aaf9-7dba-4167-92fa-b7586a1098d3/apply"
   },
   {
     "company": "Royal Cyber",
@@ -514,10 +514,23 @@
     "title": "Salesforce Commerce Cloud Sr API Developer",
     "url": "https://jeevikaindia.com/jobs.php?job=JEV2609A7F0DA9BCB",
     "location": "Bengaluru, Karnataka · Remote",
-    "status": "Portal listing",
+    "status": "Unverified",
     "rank": 2,
     "firstSeen": "2026-12-04",
     "checked": "2026-12-04",
-    "note": "Jeevika lists Bengaluru, remote, 4–8 years and full-time. OCAPI, SCAPI, REST and backend-for-frontend services for headless storefronts. Apply via a Jeevika profile. Different responsibilities from Qloron’s frontend/DevOps opening. Similar agency ads exist; confirm the client and requisition before a second submission."
+    "note": "Jeevika's index lists Bengaluru remote, 4–8 years and OCAPI/SCAPI work. The individual posting and application route could not be reopened on 4 December."
+  },
+  {
+    "company": "Jobgether",
+    "title": "SFCC FE Developer",
+    "url": "https://jobs.lever.co/jobgether/6817aaf9-7dba-4167-92fa-b7586a1098d3/apply",
+    "location": "Fully remote · India",
+    "status": "Portal listing",
+    "rank": 3,
+    "firstSeen": "2026-12-04",
+    "checked": "2026-12-04",
+    "posted": "2026-12-02",
+    "sourceUrl": "https://www.asaitech.in/jobs/6817aaf9-7dba-4167-92fa-b7586a1098d3/sfcc-fe-developer",
+    "note": "Live India-remote Lever application for an unnamed partner. Requires 5–8 years of frontend development, React, PWA Kit, SCAPI and OCAPI. ASAI reports the posting date. Possible duplicate of Royal Cyber 9862; confirm the client before applying twice."
   }
 ]
