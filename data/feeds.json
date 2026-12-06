@@ -1,12 +1,12 @@
 {
   "Brillio": {
     "jobs": {},
-    "lastOK": "2026-12-06"
+    "lastOK": "2026-12-07"
   },
   "DEPT®": {
     "jobs": {
       "greenhouse:5950144": {
-        "checked": "2026-12-06",
+        "checked": "2026-12-07",
         "company": "DEPT®",
         "firstSeen": "2026-12-01",
         "location": "Borivali East, Mumbai",
@@ -18,12 +18,12 @@
         "url": "https://job-boards.greenhouse.io/dept/jobs/5950144"
       }
     },
-    "lastOK": "2026-12-06"
+    "lastOK": "2026-12-07"
   },
   "VML / WPP Enterprise Solutions": {
     "jobs": {
       "greenhouse:8923137002": {
-        "checked": "2026-12-06",
+        "checked": "2026-12-07",
         "company": "VML / WPP Enterprise Solutions",
         "firstSeen": "2026-12-01",
         "location": "Mumbai, India",
@@ -35,7 +35,7 @@
         "url": "https://job-boards.greenhouse.io/vmlenterprisesolutions/jobs/8923137002"
       },
       "greenhouse:8923141002": {
-        "checked": "2026-12-06",
+        "checked": "2026-12-07",
         "company": "VML / WPP Enterprise Solutions",
         "firstSeen": "2026-12-01",
         "location": "Mumbai, India",
@@ -47,6 +47,6 @@
         "url": "https://job-boards.greenhouse.io/vmlenterprisesolutions/jobs/8923141002"
       }
     },
-    "lastOK": "2026-12-06"
+    "lastOK": "2026-12-07"
   }
 }
