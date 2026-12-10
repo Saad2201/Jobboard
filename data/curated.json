@@ -98,19 +98,19 @@
     "location": "Bengaluru",
     "rank": 0,
     "note": "3+ years in enterprise ecommerce. SFRA, ISML, jQuery and Business Manager. SFCC Developer certification and pod migration experience required. Creencia’s Bellandur ad closely matches this requisition; confirm the end client before a second submission. Its salary and shift are agency terms only.",
-    "checked": "2026-12-04",
+    "checked": "2026-12-10",
     "relatedUrl": "https://in.indeed.com/viewjob?jk=db0853c0849b2930"
   },
   {
     "company": "VML / WPP Enterprise Solutions",
     "title": "SFCC Frontend Developer",
     "url": "https://job-boards.greenhouse.io/vmlenterprisesolutions/jobs/8923137002",
-    "status": "Employer listing",
+    "status": "Unverified",
     "firstSeen": "2026-12-01",
     "location": "Mumbai",
-    "rank": 1,
-    "note": "SFRA, ISML, OCAPI and SCAPI. Also asks for React, PWA Kit and team leadership. The employer page shows a Mumbai application form. This office is outside Karnataka and is filtered out of the live board feed.",
-    "checked": "2026-12-04"
+    "rank": 4,
+    "note": "The employer application page lists Mumbai. The employer feed marks the requisition closed. Current acceptance is unverified.",
+    "checked": "2026-12-10"
   },
   {
     "company": "Infosys",
@@ -150,12 +150,12 @@
     "company": "DEPT®",
     "title": "Salesforce Commerce Cloud Developer",
     "url": "https://job-boards.greenhouse.io/dept/jobs/5950144",
-    "status": "Employer listing",
+    "status": "Unverified",
     "firstSeen": "2026-12-01",
     "location": "Mumbai",
-    "rank": 2,
-    "note": "Borivali East. Requires 5+ years specifically in SFCC B2C, one B2C project, SFRA and JavaScript. Some shift work. The employer page shows a Mumbai application form. This office is outside Karnataka and is filtered out of the live board feed.",
-    "checked": "2026-12-04"
+    "rank": 4,
+    "note": "The employer application page lists Mumbai. The employer feed marks the requisition closed. Current acceptance is unverified.",
+    "checked": "2026-12-10"
   },
   {
     "company": "Altimetrik",
@@ -239,12 +239,12 @@
     "company": "VML / WPP Enterprise Solutions",
     "title": "SFCC Backend Developer",
     "url": "https://job-boards.greenhouse.io/vmlenterprisesolutions/jobs/8923141002",
-    "status": "Employer listing",
+    "status": "Unverified",
     "firstSeen": "2026-12-01",
     "location": "Mumbai",
     "rank": 4,
-    "note": "Server-side JavaScript, SFRA and enterprise integrations. Primarily a backend role. The employer page shows a Mumbai application form. This office is outside Karnataka and is filtered out of the live board feed.",
-    "checked": "2026-12-04"
+    "note": "The employer application page lists Mumbai. The employer feed marks the requisition closed. Current acceptance is unverified.",
+    "checked": "2026-12-10"
   },
   {
     "company": "Globant",
@@ -266,7 +266,7 @@
     "location": "Bengaluru",
     "rank": 4,
     "note": "5+ years in ecommerce engineering. Requires an SFCC Architect certification, full-stack experience and mentoring. Creencia’s Bellandur senior role closely matches this requisition. Confirm the client before a second submission. Only the agency advertises ₹15–34 LPA and a US shift.",
-    "checked": "2026-12-04",
+    "checked": "2026-12-10",
     "sourceUrl": "https://in.indeed.com/viewjob?jk=10cf950e292dd6df"
   },
   {
@@ -333,7 +333,7 @@
     "firstSeen": "2026-12-01",
     "location": "",
     "rank": 4,
-    "checked": "2026-12-04",
+    "checked": "2026-12-10",
     "note": "Royal Cyber requisition 9861 lists Bangalore with Tamil Nadu and gives no work arrangement. Jobgether has a live remote India backend application for an unnamed partner with closely matching duties. Confirm the client, requisition and work location before a second submission.",
     "sourceUrl": "https://jobs.lever.co/jobgether/13529359-f2e5-40dd-9466-34c87758cd35/apply"
   },
@@ -379,7 +379,7 @@
     "location": "Bengaluru",
     "rank": 1,
     "note": "Hirist 1681920 lists Bengaluru, 3–5 years overall, 3+ in development and 2+ hands-on SFCC. Requires experience on a live storefront. SFRA, ISML, JavaScript, jQuery, OCAPI and Business Manager. Developer certification preferred. Confirm client before duplicate agency submission.",
-    "checked": "2026-12-04",
+    "checked": "2026-12-10",
     "posted": "2026-11-03"
   },
   {
@@ -530,7 +530,7 @@
     "status": "Portal listing",
     "rank": 3,
     "firstSeen": "2026-12-04",
-    "checked": "2026-12-04",
+    "checked": "2026-12-10",
     "posted": "2026-12-02",
     "sourceUrl": "https://www.asaitech.in/jobs/6817aaf9-7dba-4167-92fa-b7586a1098d3/sfcc-fe-developer",
     "note": "Live India-remote Lever application for an unnamed partner. Requires 5–8 years of frontend development, React, PWA Kit, SCAPI and OCAPI. ASAI reports the posting date. Possible duplicate of Royal Cyber 9862; confirm the client before applying twice."
@@ -566,8 +566,20 @@
     "status": "Portal listing",
     "rank": 2,
     "firstSeen": "2026-12-04",
-    "checked": "2026-12-04",
+    "checked": "2026-12-10",
     "posted": "2026-11-26",
     "note": "The recruiter names Bengaluru as the project location. PileSkip describes remote work from India. Requires 5+ years overall and 4+ in SFCC. The portal lists SFRA, SiteGenesis, B2C and B2B, plus 3 years of design and architecture review. Frontend allocation and end client are undisclosed. PileSkip provides the recruiter's application email after sign-in."
+  },
+  {
+    "company": "Emitlogic Contractor Marketplace",
+    "title": "Senior Salesforce Commerce Cloud Developer (SFRA, React, TypeScript)",
+    "url": "https://jobs.emitlogic.com/jobs/senior-salesforce-commerce-cloud-developer-sfcc-sfra-react-typescript-ej-2026-1916",
+    "location": "Fully remote · India",
+    "status": "Portal listing",
+    "rank": 3,
+    "firstSeen": "2026-12-10",
+    "checked": "2026-12-10",
+    "sourceUrl": "https://jobs.emitlogic.com/contract-jobs/work-from-home",
+    "note": "EJ-2026-1916. Confidential client. Six-month extendable contract at ₹67,500/month for 4–5 years of experience. SFRA, ISML, React, React Native, TypeScript, SASS and Business Manager. CST overlap, L3 on-call and after-hours deployments. ASAP start, open until filled."
   }
 ]
