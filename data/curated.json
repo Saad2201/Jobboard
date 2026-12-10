@@ -7,7 +7,7 @@
     "firstSeen": "2026-12-01",
     "location": "Bengaluru · Hybrid",
     "rank": 1,
-    "checked": "2026-12-04",
+    "checked": "2026-12-10",
     "note": "3–5 years. Bengaluru is an option with three office days per week. SFRA, JavaScript, React and TypeScript. Weekday carries the hiring post and application route for LinkedIn 4487750463. It mentions Altimetrik. Check the end client and requisition before a second submission.",
     "sourceUrl": "https://in.linkedin.com/jobs/view/salesforce-at-willware-technologies-4487750463"
   },
@@ -26,12 +26,12 @@
     "company": "Retail Insights",
     "title": "Software Engineer, Commerce Cloud",
     "url": "https://in.linkedin.com/jobs/view/software-engineer-commerce-cloud-at-retail-insights-4495049722",
-    "status": "Portal listing",
+    "status": "Unverified",
     "firstSeen": "2026-12-01",
     "location": "Bengaluru",
     "rank": 1,
-    "note": "Requires 2+ years developing SFCC ecommerce solutions, plus SiteGenesis, SFRA, server-side development and Business Manager. SFCC Developer certification desired. LinkedIn sign-in to apply; older matching posts appear to be duplicates.",
-    "checked": "2026-12-04"
+    "note": "The original LinkedIn vacancy and current application route could not be verified. Requires 2+ years developing SFCC ecommerce solutions, plus SiteGenesis, SFRA, server-side development and Business Manager. SFCC Developer certification desired. Previously, older matching posts appear to be duplicates.",
+    "checked": "2026-12-10"
   },
   {
     "company": "Innova ESI",
@@ -48,12 +48,12 @@
     "company": "KogniVera",
     "title": "Senior Salesforce Developer",
     "url": "https://in.linkedin.com/jobs/view/senior-salesforce-developer-at-kognivera-4486336599",
-    "status": "Portal listing",
+    "status": "Unverified",
     "firstSeen": "2026-12-01",
     "location": "Bengaluru",
     "rank": 1,
-    "note": "4+ years. Page Designer, Business Manager and SCAPI. Compare the client and requisition with the other KogniVera listing before applying.",
-    "checked": "2026-12-04"
+    "note": "The original LinkedIn vacancy and current application route could not be verified. 4+ years. Page Designer, Business Manager and SCAPI. Compare the client and requisition with the other KogniVera listing before applying.",
+    "checked": "2026-12-10"
   },
   {
     "company": "Perigeon Software",
@@ -64,7 +64,7 @@
     "location": "Ahmedabad",
     "rank": 2,
     "note": "4–6 years. SFRA, ISML and server-side JavaScript.",
-    "checked": "2026-12-04"
+    "checked": "2026-12-10"
   },
   {
     "company": "Cloud Odyssey IT Solutions",
@@ -75,7 +75,7 @@
     "location": "Bengaluru",
     "rank": 1,
     "note": "Onsite in Bengaluru. Requires 2–5 years of hands-on SFCC, SFRA, ISML, JavaScript, React, REST/SOAP and Salesforce B2C Commerce Developer certification. iitjobs 626237 appears to duplicate this listing.",
-    "checked": "2026-12-04"
+    "checked": "2026-12-10"
   },
   {
     "company": "GSPANN Technologies",
@@ -121,7 +121,7 @@
     "location": "Telangana",
     "rank": 2,
     "note": "Demandware, SFRA and ecommerce development.",
-    "checked": "2026-12-04"
+    "checked": "2026-12-10"
   },
   {
     "company": "Infosys",
@@ -132,7 +132,7 @@
     "location": "Pune",
     "rank": 4,
     "note": "Indeed marks this SFCC Full Stack Developer listing expired.",
-    "checked": "2026-12-04"
+    "checked": "2026-12-10"
   },
   {
     "company": "Qloron",
@@ -143,7 +143,7 @@
     "location": "Bengaluru, Karnataka · In-office",
     "rank": 2,
     "note": "Requires 3–6 years of frontend ecommerce development, including 2+ years hands-on SFCC. PWA Kit, React, Next.js, TypeScript, Managed Runtime and SFCC CI/CD are part of the role. Includes Core Web Vitals. LinkedIn shows a sign-in application route. Career Bloom's Shine posting 20036608 closely matches this role. Confirm the end client before applying through both.",
-    "checked": "2026-12-04",
+    "checked": "2026-12-10",
     "sourceUrl": "https://builtinbengaluru.in/job/salesforce-commerce-cloud-devops-frontend-engineer/12761902"
   },
   {
@@ -166,7 +166,7 @@
     "location": "Bengaluru",
     "rank": 2,
     "note": "Req 858168. Requires 3–5 years of SFCC and 5+ years of ecommerce development. SFRA, ISML, OCAPI/SCAPI, TypeScript and React or similar. Lists US Central hours and 3:30 pm–1:30 am IST; confirm exact shift. Indeed offers a company-site link; employer form unconfirmed.",
-    "checked": "2026-12-04"
+    "checked": "2026-12-10"
   },
   {
     "company": "Charles & Keith Group",
@@ -177,7 +177,7 @@
     "location": "India · Remote",
     "rank": 2,
     "note": "The employer advertises this as a remote role based in India, with a LinkedIn Apply button. Requires 5+ years specifically in SFCC development, both SFRA and SiteGenesis, plus rotating nights, weekends and holidays for production support.",
-    "checked": "2026-12-04"
+    "checked": "2026-12-10"
   },
   {
     "company": "EPAM Systems",
@@ -188,7 +188,7 @@
     "location": "Bengaluru and other India offices",
     "rank": 3,
     "note": "Requires 5+ years developing and supporting SFCC B2C. Production incident resolution, hotfixes, release support, ISML, JavaScript and OCAPI or SCAPI. Developer certification preferred. Bengaluru is an office option.",
-    "checked": "2026-12-04"
+    "checked": "2026-12-10"
   },
   {
     "company": "TekBon Software Solutions",
@@ -199,7 +199,7 @@
     "location": "Hyderabad",
     "rank": 3,
     "note": "3–6 years in backend Salesforce Commerce Cloud development and support.",
-    "checked": "2026-12-04"
+    "checked": "2026-12-10"
   },
   {
     "company": "Deqode",
@@ -255,7 +255,7 @@
     "location": "Hyderabad",
     "rank": 4,
     "note": "Onsite. 5–8 years and backend SFCC development.",
-    "checked": "2026-12-04"
+    "checked": "2026-12-10"
   },
   {
     "company": "Chalhoub Group",
@@ -300,7 +300,7 @@
     "location": "",
     "rank": 4,
     "note": "Valtech says the position is no longer available.",
-    "checked": "2026-12-04"
+    "checked": "2026-12-10"
   },
   {
     "company": "dentsu / Merkle",
@@ -412,7 +412,7 @@
     "status": "Portal listing",
     "rank": 2,
     "firstSeen": "2026-12-03",
-    "checked": "2026-12-04",
+    "checked": "2026-12-10",
     "posted": "2026-11-21",
     "note": "Hirist 1685296. Recruiter lists Bengaluru. Requires 3–9 years overall, including 3+ years building SFCC storefront and backend applications, plus Amplience CMS integration. SFRA, jQuery, OCAPI and SCAPI. Likely duplicate of Brillio LinkedIn 4491497266. B2C Commerce Developer certification and Amplience certification or training are desired."
   },
@@ -451,7 +451,7 @@
     "note": "Hirist 1669929 offers Bengaluru or Pune. Lists 3–10 years overall, 3+ years hands-on SFCC, SFRA storefronts, ISML, OCAPI/SCAPI and backend CI/CD. Salesforce B2C Commerce Developer certification required. Portal Apply button available.",
     "sourceUrl": "https://www.hirist.com/sfcc-jobs-in-bangalore",
     "firstSeen": "2026-12-03",
-    "checked": "2026-12-04"
+    "checked": "2026-12-10"
   },
   {
     "company": "WillWare Technologies",
@@ -504,23 +504,23 @@
     "title": "Lead Salesforce Commerce Cloud (SFCC)",
     "url": "https://in.linkedin.com/jobs/view/lead-salesforce-commerce-cloud-sfcc-at-diligente-technologies-4497840571",
     "location": "Bengaluru, Karnataka · Hybrid",
-    "status": "Portal listing",
+    "status": "Unverified",
     "rank": 3,
     "firstSeen": "2026-12-03",
-    "checked": "2026-12-04",
+    "checked": "2026-12-10",
     "posted": "2026-12-03",
-    "note": "LinkedIn 4497840571. Full-time technical lead with Bengaluru or Hyderabad hybrid. Requires hands-on PWA Kit, headless storefronts, server-side rendering, hydration, Core Web Vitals and CI/CD. Includes guiding a migration and reviewing code. No minimum years, pay band or joining deadline stated. Staffing agency; confirm end client before duplicate submission."
+    "note": "The original LinkedIn vacancy and current application route could not be verified. LinkedIn 4497840571. Full-time technical lead with Bengaluru or Hyderabad hybrid. Requires hands-on PWA Kit, headless storefronts, server-side rendering, hydration, Core Web Vitals and CI/CD. Includes guiding a migration and reviewing code. No minimum years, pay band or joining deadline stated. Staffing agency; confirm end client before duplicate submission."
   },
   {
     "company": "Qloron",
     "title": "Salesforce Commerce Cloud Sr API Developer",
     "url": "https://jeevikaindia.com/jobs.php?job=JEV2609A7F0DA9BCB",
     "location": "Bengaluru, Karnataka · Remote",
-    "status": "Unverified",
+    "status": "Portal listing",
     "rank": 2,
     "firstSeen": "2026-12-04",
-    "checked": "2026-12-04",
-    "note": "Jeevika's index lists Bengaluru remote, 4–8 years and OCAPI/SCAPI work. The individual posting and application route could not be reopened on 4 December."
+    "checked": "2026-12-11",
+    "note": "Jeevika lists one full-time remote Bengaluru opening for 4–8 years of experience. OCAPI, SCAPI, REST and backend services for headless storefronts and checkout. Listed shift 9 am–6 pm. Apply through the job-specific Jeevika candidate sign-in."
   },
   {
     "company": "Jobgether",
@@ -543,7 +543,7 @@
     "status": "Portal listing",
     "rank": 2,
     "firstSeen": "2026-12-04",
-    "checked": "2026-12-04",
+    "checked": "2026-12-10",
     "posted": "2026-10-24",
     "note": "Bengaluru posting lists 4 years overall and 2 years in B2C Commerce. SFRA, ISML, Business Manager, OCAPI and live storefront delivery. Dr. Job offers a job-specific sign-in or registration route. Requirements closely match Innova ESI’s Bengaluru role. Confirm the end client before a second submission."
   },
@@ -555,7 +555,7 @@
     "status": "Portal listing",
     "rank": 2,
     "firstSeen": "2026-12-04",
-    "checked": "2026-12-04",
+    "checked": "2026-12-10",
     "note": "The job description asks for 3–5 years, SFRA controllers, OCAPI/SCAPI, the Jobs and Service Frameworks, and CI/CD pipelines. B2C Commerce Developer certification is preferred. Shine 20018164 repeats the same opening. Count once."
   },
   {
