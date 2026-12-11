@@ -614,5 +614,29 @@
     "firstSeen": "2026-12-10",
     "checked": "2026-12-10",
     "note": "QVR93W38. Requires 5+ years of hands-on SFCC development and at least two SFCC projects. JavaScript, ISML, OCAPI, SOAP/REST and payment or OMS integrations. Salesforce administration, ETL and production deployments are also required. Computer science bachelor’s degree. Commerce Developer certification preferred."
+  },
+  {
+    "company": "MM Staffing & Career Consultants Pvt Ltd",
+    "title": "Lead – Salesforce Commerce Engineer (Contract / C2H)",
+    "url": "https://jobs.m3consultant.net/jobseeker/114584/lead-salesforce-commerce-engineer-remote-contract-c2h",
+    "location": "Bengaluru, Karnataka · Remote work allowed",
+    "status": "Employer listing",
+    "rank": 3,
+    "firstSeen": "2026-12-11",
+    "checked": "2026-12-11",
+    "posted": "2025-08-12",
+    "note": "Agency job 114584 lists three openings and 5–12 years. SFCC backend, SiteGenesis to SFRA migration, product pages, checkout, REST, payments and OMS integrations. The agency still lists Hiring Now. Confirm current interviews given the original 2025 posting date."
+  },
+  {
+    "company": "The AI Matters",
+    "title": "Senior Salesforce Commerce Cloud Developer",
+    "url": "https://theaimatters.com/jobs/job_details.php?job_id=9808",
+    "location": "Fully remote · India",
+    "status": "Portal listing",
+    "rank": 2,
+    "firstSeen": "2026-12-11",
+    "checked": "2026-12-11",
+    "posted": "2026-12-08",
+    "note": "Contract 9808 closes 15 Dec 2026. ₹1.20–1.30 lakh/month, 5+ years, 2 pm–midnight IST plus on-call. SFRA, ISML, Business Manager, React, React Native, TypeScript and Postman. Likely same client project as Emitlogic EJ-2026-1916. Confirm the client and rate before a second submission."
   }
 ]
